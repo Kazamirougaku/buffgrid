@@ -1,0 +1,22 @@
+{
+  "id": "theme_blue_orange",
+  "code_name": "theme_blue_orange",
+  "name": "競速藍橘",
+  "tagline": "賽車深藍底 ＋ 競速渦輪橘",
+  "bg_primary": "#081224",
+  "bg_surface": "#10203B",
+  "bg_elevated": "#172D52",
+  "text_primary": "#F2F6FF",
+  "text_secondary": "#95ACD0",
+  "border_subtle": "#243F6E",
+  "accent_primary": "#FF6B1A",
+  "accent_secondary": "#38BDF8",
+  "muscle_gradient": {
+    "fatigued_0": "#EF4444",
+    "low_35": "#FF6B1A",
+    "mid_65": "#FBBF24",
+    "ready_85": "#34D399",
+    "full_100": "#10B981",
+    "idle_glow": "#38BDF8"
+  }
+}

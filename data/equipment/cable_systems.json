@@ -1,0 +1,71 @@
+[
+  {
+    "id": "cable_station",
+    "name": "雙邊龍門滑輪機",
+    "short_name": "滑輪機",
+    "category": "複合滑輪",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "pulley_height",
+        "label": "滑輪高度",
+        "options": ["高", "中高", "中(胸口)", "中低", "低(底部)"],
+        "default_value": "高",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "attachment",
+        "label": "握把配件",
+        "options": ["單手D把", "雙邊D把", "長繩(三頭繩)", "直桿", "V把", "腳踝綁帶"],
+        "default_value": "單手D把",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "lat_pulldown_machine",
+    "name": "高位下拉機",
+    "short_name": "下拉機",
+    "category": "複合滑輪",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "grip_bar",
+        "label": "下拉桿件",
+        "options": ["寬握長桿", "MAG中距對握", "窄距V把", "單手D把"],
+        "default_value": "寬握長桿",
+        "must_match_for_superset": false
+      },
+      {
+        "key": "thigh_pad",
+        "label": "壓腿墊格數",
+        "options": ["1格(低)", "2格", "3格(標準)", "4格", "5格(高)"],
+        "default_value": "3格(標準)",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "坐姿低拉划船機",
+    "short_name": "坐姿划船",
+    "category": "複合滑輪",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "attachment",
+        "label": "拉把配件",
+        "options": ["窄對握V把", "寬握直桿", "MAG寬對握", "長繩"],
+        "default_value": "窄對握V把",
+        "must_match_for_superset": false
+      },
+      {
+        "key": "torso_angle",
+        "label": "軀幹支撐",
+        "options": ["直立微前傾", "完全直立固定"],
+        "default_value": "直立微前傾",
+        "must_match_for_superset": true
+      }
+    ]
+  }
+]

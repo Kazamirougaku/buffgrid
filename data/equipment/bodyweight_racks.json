@@ -1,0 +1,41 @@
+[
+  {
+    "id": "pullup_dip_rack",
+    "name": "引體向上／雙槓撐體架",
+    "short_name": "單雙槓架",
+    "category": "徒手支架",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "station_side",
+        "label": "支架位",
+        "options": ["單槓拉環", "雙槓撐體", "懸吊抬腿靠背"],
+        "default_value": "單槓拉環",
+        "must_match_for_superset": false
+      },
+      {
+        "key": "load_setup",
+        "label": "負重方式",
+        "options": ["純自重", "腰帶外掛槓片", "彈力帶輔助"],
+        "default_value": "純自重",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "roman_chair_mat",
+    "name": "45° 羅馬椅／地墊區",
+    "short_name": "羅馬椅/墊",
+    "category": "徒手支架",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "pad_height",
+        "label": "靠墊／區域",
+        "options": ["低於髂骨(偏臀膕)", "平齊骨盆(偏豎脊肌)", "地板訓練墊"],
+        "default_value": "地板訓練墊",
+        "must_match_for_superset": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" class="buffgrid-character-svg" data-character="human_male">
+  <defs>
+    <linearGradient id="human-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9A382"/>
+      <stop offset="100%" stop-color="#B07A5B"/>
+    </linearGradient>
+    <linearGradient id="human-hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272F3D"/>
+      <stop offset="100%" stop-color="#11151C"/>
+    </linearGradient>
+    <linearGradient id="human-shorts" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D2430"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="human-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="48%" stop-color="#000000" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+
+  <text x="160" y="22" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11" font-weight="700" letter-spacing="2">FRONT · 正面</text>
+  <text x="480" y="22" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11" font-weight="700" letter-spacing="2">BACK · 背面</text>
+
+  <!-- ==================== LAYER 1: BASE LAYER ==================== -->
+  <g id="base-layer">
+    <!-- FRONT HEAD & HAIR -->
+    <path d="M140,68 L140,98 L150,114 L160,118 L170,114 L180,98 L180,68 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Athletic Undercut Hair -->
+    <path d="M138,76 L136,56 Q146,40 164,42 Q182,44 185,60 L182,76 Q174,64 160,64 Q146,64 138,76 Z" fill="url(#human-hair)" stroke="#0B0D10" stroke-width="2.2"/>
+    <!-- Sharp Comic Eyes & Jaw -->
+    <line x1="147" y1="84" x2="155" y2="85" stroke="#11151C" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="173" y1="84" x2="165" y2="85" stroke="#11151C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M155,103 L165,103" stroke="#7A4C36" stroke-width="2" stroke-linecap="round"/>
+    <!-- Neck -->
+    <rect x="148" y="114" width="24" height="18" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2"/>
+    <!-- Torso & Arms Underlay -->
+    <path d="M142,122 L178,122 L214,140 L220,196 L194,268 L126,268 L100,196 L106,140 Z" fill="#1C222D"/>
+    <path d="M106,140 L80,186 L64,254 L78,266 L94,260 L108,204 Z" fill="#1C222D"/>
+    <path d="M214,140 L240,186 L256,254 L242,266 L226,260 L212,204 Z" fill="#1C222D"/>
+    <!-- Hands -->
+    <path d="M64,254 L58,274 L68,284 L78,278 L80,264 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M256,254 L262,274 L252,284 L242,278 L240,264 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2"/>
+    <!-- Legs Underlay -->
+    <path d="M126,268 L114,376 L120,468 L142,468 L152,376 L160,308 L168,376 L178,468 L200,468 L206,376 L194,268 Z" fill="#1C222D"/>
+    <!-- Athletic Compression Shorts (Front) -->
+    <path d="M124,266 L196,266 L202,316 L165,316 L160,296 L155,316 L118,316 Z" fill="url(#human-shorts)" stroke="#0B0D10" stroke-width="2.2"/>
+    <rect x="124" y="266" width="72" height="9" rx="2" fill="#2E3747"/>
+    <line x1="128" y1="278" x2="124" y2="312" stroke="#2BFF88" stroke-width="2.5"/>
+    <line x1="192" y1="278" x2="196" y2="312" stroke="#2BFF88" stroke-width="2.5"/>
+    <!-- Training Sneakers (Front) -->
+    <path d="M118,466 L144,466 L146,492 L110,494 L114,478 Z" fill="#222936" stroke="#0B0D10" stroke-width="2.2"/>
+    <line x1="112" y1="489" x2="144" y2="489" stroke="#2BFF88" stroke-width="2.5"/>
+    <path d="M176,466 L202,466 L206,478 L210,494 L174,492 Z" fill="#222936" stroke="#0B0D10" stroke-width="2.2"/>
+    <line x1="176" y1="489" x2="208" y2="489" stroke="#2BFF88" stroke-width="2.5"/>
+
+    <!-- BACK HEAD & BASE -->
+    <path d="M460,64 Q460,42 480,42 Q500,42 500,64 L498,104 L488,116 L472,116 L462,104 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2.2"/>
+    <path d="M458,82 L458,58 Q466,40 480,40 Q494,40 502,58 L502,82 Q488,92 480,90 Q472,92 458,82 Z" fill="url(#human-hair)" stroke="#0B0D10" stroke-width="2.2"/>
+    <path d="M462,122 L498,122 L534,140 L540,196 L514,268 L446,268 L420,196 L426,140 Z" fill="#1C222D"/>
+    <path d="M426,140 L400,186 L384,254 L398,266 L414,260 L428,204 Z" fill="#1C222D"/>
+    <path d="M534,140 L560,186 L576,254 L562,266 L546,260 L532,204 Z" fill="#1C222D"/>
+    <path d="M384,254 L378,274 L388,284 L398,278 L400,264 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M576,254 L582,274 L572,284 L562,278 L560,264 Z" fill="url(#human-skin)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M446,268 L434,376 L440,468 L462,468 L472,376 L480,308 L488,376 L498,468 L520,468 L526,376 L514,268 Z" fill="#1C222D"/>
+    <path d="M438,466 L464,466 L466,492 L436,492 Z" fill="#222936" stroke="#0B0D10" stroke-width="2.2"/>
+    <path d="M496,466 L522,466 L524,492 L494,492 Z" fill="#222936" stroke="#0B0D10" stroke-width="2.2"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MUSCLE FILL LAYER (27 Dynamic Zones) ==================== -->
+  <g id="muscle-fill-layer">
+    <!-- TRAPEZIUS UPPER -->
+    <g data-zone="trapezius_upper" class="muscle-zone">
+      <path d="M144,120 L114,136 L128,144 L152,134 Z"/>
+      <path d="M176,120 L206,136 L192,144 L168,134 Z"/>
+      <path d="M466,118 L434,138 L456,150 L480,144 L504,150 L526,138 L494,118 Z"/>
+    </g>
+
+    <!-- DELTOID ANTERIOR -->
+    <g data-zone="deltoid_anterior" class="muscle-zone">
+      <path d="M108,138 Q96,150 96,170 L116,176 L124,148 Z"/>
+      <path d="M212,138 Q224,150 224,170 L204,176 L196,148 Z"/>
+    </g>
+
+    <!-- DELTOID LATERAL -->
+    <g data-zone="deltoid_lateral" class="muscle-zone">
+      <path d="M106,136 Q84,146 84,174 L97,178 Q98,156 110,142 Z"/>
+      <path d="M214,136 Q236,146 236,174 L223,178 Q222,156 210,142 Z"/>
+      <path d="M426,138 Q406,150 406,176 L420,178 L430,146 Z"/>
+      <path d="M534,138 Q554,150 554,176 L540,178 L530,146 Z"/>
+    </g>
+
+    <!-- PEC CLAVICULAR -->
+    <g data-zone="pec_clavicular" class="muscle-zone">
+      <path d="M124,144 L158,144 L158,162 L120,160 Z"/>
+      <path d="M196,144 L162,144 L162,162 L200,160 Z"/>
+    </g>
+
+    <!-- PEC STERNOCOSTAL -->
+    <g data-zone="pec_sternocostal" class="muscle-zone">
+      <path d="M120,161 L158,163 L158,194 Q134,198 118,184 Z"/>
+      <path d="M200,161 L162,163 L162,194 Q186,198 202,184 Z"/>
+    </g>
+
+    <!-- SERRATUS ANTERIOR -->
+    <g data-zone="serratus_anterior" class="muscle-zone">
+      <path d="M118,186 L134,196 L136,224 L120,216 Z"/>
+      <path d="M202,186 L186,196 L184,224 L200,216 Z"/>
+    </g>
+
+    <!-- RECTUS ABDOMINIS -->
+    <g data-zone="rectus_abdominis" class="muscle-zone">
+      <path d="M142,196 L158,196 L158,266 L144,264 Z"/>
+      <path d="M178,196 L162,196 L162,266 L176,264 Z"/>
+    </g>
+
+    <!-- OBLIQUES -->
+    <g data-zone="obliques" class="muscle-zone">
+      <path d="M122,216 L141,208 L143,266 L126,264 Z"/>
+      <path d="M198,216 L179,208 L177,266 L194,264 Z"/>
+    </g>
+
+    <!-- BICEPS -->
+    <g data-zone="biceps" class="muscle-zone">
+      <path d="M96,176 L114,178 L106,218 L90,216 Z"/>
+      <path d="M224,176 L206,178 L214,218 L230,216 Z"/>
+    </g>
+
+    <!-- BRACHIALIS -->
+    <g data-zone="brachialis" class="muscle-zone">
+      <path d="M86,178 L96,178 L90,216 L80,214 Z"/>
+      <path d="M234,178 L224,178 L230,216 L240,214 Z"/>
+    </g>
+
+    <!-- BRACHIORADIALIS -->
+    <g data-zone="brachioradialis" class="muscle-zone">
+      <path d="M79,216 L92,218 L78,256 L66,252 Z"/>
+      <path d="M241,216 L228,218 L242,256 L254,252 Z"/>
+    </g>
+
+    <!-- FOREARM FLEXORS -->
+    <g data-zone="forearm_flexors" class="muscle-zone">
+      <path d="M92,218 L104,220 L90,262 L78,258 Z"/>
+      <path d="M228,218 L216,220 L230,262 L242,258 Z"/>
+    </g>
+
+    <!-- QUADRICEPS -->
+    <g data-zone="quadriceps" class="muscle-zone">
+      <path d="M118,316 L146,316 L146,386 L122,384 Q112,350 118,316 Z"/>
+      <path d="M202,316 L174,316 L174,386 L198,384 Q208,350 202,316 Z"/>
+    </g>
+
+    <!-- HIP ADDUCTORS -->
+    <g data-zone="hip_adductors" class="muscle-zone">
+      <path d="M147,316 L157,316 L152,374 L146,374 Z"/>
+      <path d="M173,316 L163,316 L168,374 L174,374 Z"/>
+    </g>
+
+    <!-- TIBIALIS ANTERIOR -->
+    <g data-zone="tibialis_anterior" class="muscle-zone">
+      <path d="M120,392 L134,394 L132,464 L120,464 Z"/>
+      <path d="M200,392 L186,394 L188,464 L200,464 Z"/>
+    </g>
+
+    <!-- ===== BACK VIEW MUSCLES ===== -->
+    <!-- DELTOID POSTERIOR -->
+    <g data-zone="deltoid_posterior" class="muscle-zone">
+      <path d="M430,144 L448,150 L444,176 L420,176 Z"/>
+      <path d="M530,144 L512,150 L516,176 L540,176 Z"/>
+    </g>
+
+    <!-- TRAPEZIUS MID & LOWER -->
+    <g data-zone="trapezius_mid_lower" class="muscle-zone">
+      <path d="M456,150 L480,144 L504,150 L508,188 L480,224 L452,188 Z"/>
+    </g>
+
+    <!-- TERES MAJOR -->
+    <g data-zone="teres_major" class="muscle-zone">
+      <path d="M440,176 L458,176 L458,198 L436,194 Z"/>
+      <path d="M520,176 L502,176 L502,198 L524,194 Z"/>
+    </g>
+
+    <!-- LATISSIMUS DORSI -->
+    <g data-zone="latissimus_dorsi" class="muscle-zone">
+      <path d="M436,194 L462,198 L474,236 L464,258 L446,244 Z"/>
+      <path d="M524,194 L498,198 L486,236 L496,258 L514,244 Z"/>
+    </g>
+
+    <!-- ERECTOR SPINAE -->
+    <g data-zone="erector_spinae" class="muscle-zone">
+      <path d="M466,222 L479,224 L479,272 L462,272 Z"/>
+      <path d="M494,222 L481,224 L481,272 L498,272 Z"/>
+    </g>
+
+    <!-- TRICEPS -->
+    <g data-zone="triceps" class="muscle-zone">
+      <path d="M408,176 L432,178 L424,220 L400,216 Z"/>
+      <path d="M552,176 L528,178 L536,220 L560,216 Z"/>
+    </g>
+
+    <!-- FOREARM EXTENSORS -->
+    <g data-zone="forearm_extensors" class="muscle-zone">
+      <path d="M400,218 L420,222 L404,262 L386,254 Z"/>
+      <path d="M560,218 L540,222 L556,262 L574,254 Z"/>
+    </g>
+
+    <!-- GLUTEUS MEDIUS -->
+    <g data-zone="gluteus_medius" class="muscle-zone">
+      <path d="M444,262 L466,268 L458,284 L440,284 Z"/>
+      <path d="M516,262 L494,268 L502,284 L520,284 Z"/>
+    </g>
+
+    <!-- GLUTEUS MAXIMUS -->
+    <g data-zone="gluteus_maximus" class="muscle-zone">
+      <path d="M442,284 L478,276 L478,324 Q454,330 438,314 Z"/>
+      <path d="M518,284 L482,276 L482,324 Q506,330 522,314 Z"/>
+    </g>
+
+    <!-- HAMSTRINGS -->
+    <g data-zone="hamstrings" class="muscle-zone">
+      <path d="M440,322 L474,324 L468,390 L440,388 Z"/>
+      <path d="M520,322 L486,324 L492,390 L520,388 Z"/>
+    </g>
+
+    <!-- GASTROCNEMIUS -->
+    <g data-zone="gastrocnemius" class="muscle-zone">
+      <path d="M135,394 L148,396 L144,442 L134,438 Z"/>
+      <path d="M185,394 L172,396 L176,442 L186,438 Z"/>
+      <path d="M440,396 L468,396 L464,438 L442,436 Z"/>
+      <path d="M520,396 L492,396 L496,438 L518,436 Z"/>
+    </g>
+
+    <!-- SOLEUS -->
+    <g data-zone="soleus" class="muscle-zone">
+      <path d="M442,436 L464,438 L460,466 L442,466 Z"/>
+      <path d="M518,436 L496,438 L500,466 L518,466 Z"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: SHADING & LINEART OVERLAY ==================== -->
+  <g id="shading-lineart-overlay" pointer-events="none">
+    <path d="M118,144 L202,144 L200,266 L120,266 Z" fill="url(#human-shade)" opacity="0.52"/>
+    <path d="M430,144 L530,144 L522,390 L438,390 Z" fill="url(#human-shade)" opacity="0.52"/>
+    <g fill="none" stroke="#090B0E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+      <line x1="160" y1="144" x2="160" y2="266"/>
+      <path d="M120,162 L200,162"/>
+      <path d="M120,186 Q140,198 160,192 Q180,198 200,186"/>
+      <line x1="144" y1="214" x2="176" y2="214"/>
+      <line x1="145" y1="232" x2="175" y2="232"/>
+      <line x1="146" y1="250" x2="174" y2="250"/>
+      <path d="M130,322 L134,376 M190,322 L186,376"/>
+      <line x1="480" y1="144" x2="480" y2="324"/>
+      <path d="M452,188 L480,224 L508,188"/>
+      <path d="M440,320 Q458,332 478,322 M520,320 Q502,332 482,322"/>
+      <path d="M442,420 Q454,432 466,420 M494,420 Q506,432 518,420"/>
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.28">
+      <path d="M92,148 Q88,162 90,172"/>
+      <path d="M228,148 Q232,162 230,172"/>
+      <path d="M128,152 L150,152 M170,152 L192,152"/>
+      <path d="M124,328 L126,368 M196,328 L194,368"/>
+    </g>
+  </g>
+</svg>

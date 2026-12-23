@@ -1,0 +1,253 @@
+[
+  {
+    "id": "chest_press_machine",
+    "name": "坐姿胸推機",
+    "short_name": "胸推機",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "seat_height",
+        "label": "椅墊高度",
+        "options": ["1格(低)", "2格", "3格(中)", "4格", "5格(高)"],
+        "default_value": "3格(中)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "grip_style",
+        "label": "握把方向",
+        "options": ["水平寬握", "對握窄距"],
+        "default_value": "水平寬握",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "pec_deck_machine",
+    "name": "蝴蝶機（夾胸／反向飛鳥）",
+    "short_name": "蝴蝶機",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "arm_pin",
+        "label": "機械臂插銷",
+        "options": ["夾胸位(後展開)", "反向飛鳥位(前收合)"],
+        "default_value": "夾胸位(後展開)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "seat_height",
+        "label": "椅墊高度",
+        "options": ["1格", "2格", "3格(中)", "4格", "5格"],
+        "default_value": "3格(中)",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "shoulder_press_machine",
+    "name": "坐姿肩推機",
+    "short_name": "肩推機",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "seat_height",
+        "label": "椅墊高度",
+        "options": ["1格", "2格", "3格(中)", "4格", "5格"],
+        "default_value": "3格(中)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "grip_style",
+        "label": "握法",
+        "options": ["正握寬距", "對握窄距"],
+        "default_value": "對握窄距",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "chest_supported_row_machine",
+    "name": "胸靠划船機／T槓",
+    "short_name": "胸靠划船",
+    "category": "固定機械",
+    "uses_plates": true,
+    "default_bar_weight_kg": 10,
+    "adjustable_fields": [
+      {
+        "key": "chest_pad",
+        "label": "胸墊距離",
+        "options": ["1格(近)", "2格", "3格(中)", "4格(遠)"],
+        "default_value": "3格(中)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "grip_style",
+        "label": "握把選擇",
+        "options": ["低位對握(背闊)", "高位寬握(上背)"],
+        "default_value": "低位對握(背闊)",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "leg_press_machine",
+    "name": "45° 腿推機",
+    "short_name": "腿推機",
+    "category": "固定機械",
+    "uses_plates": true,
+    "default_bar_weight_kg": 45,
+    "adjustable_fields": [
+      {
+        "key": "backrest_notch",
+        "label": "靠背格數",
+        "options": ["低躺", "中位", "直立"],
+        "default_value": "中位",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "foot_placement",
+        "label": "踩踏位置",
+        "options": ["中位標準", "高位偏臀膕", "低位偏股四", "寬距相撲"],
+        "default_value": "中位標準",
+        "must_match_for_superset": false
+      },
+      {
+        "key": "safety_pin",
+        "label": "安全插銷",
+        "options": ["1格(深)", "2格(中)", "3格(淺)"],
+        "default_value": "2格(中)",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "hack_squat_machine",
+    "name": "哈克深蹲機",
+    "short_name": "哈克深蹲",
+    "category": "固定機械",
+    "uses_plates": true,
+    "default_bar_weight_kg": 30,
+    "adjustable_fields": [
+      {
+        "key": "foot_placement",
+        "label": "腳掌站位",
+        "options": ["低位深屈膝", "中位標準", "高位偏臀"],
+        "default_value": "低位深屈膝",
+        "must_match_for_superset": false
+      },
+      {
+        "key": "safety_pin",
+        "label": "安全插銷",
+        "options": ["低位", "中位"],
+        "default_value": "低位",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "leg_extension_machine",
+    "name": "坐姿腿屈伸機",
+    "short_name": "腿屈伸",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "backrest",
+        "label": "靠背格數",
+        "options": ["1格", "2格", "3格(標準)", "4格", "5格"],
+        "default_value": "3格(標準)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "ankle_pad",
+        "label": "腳踝墊位置",
+        "options": ["短腿", "標準", "長腿"],
+        "default_value": "標準",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "leg_curl_machine",
+    "name": "腿後彎舉機",
+    "short_name": "腿彎舉",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "machine_mode",
+        "label": "操作模式",
+        "options": ["坐姿腿後彎舉", "俯臥腿後彎舉"],
+        "default_value": "坐姿腿後彎舉",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "pad_notch",
+        "label": "壓墊格數",
+        "options": ["1格", "2格", "3格(標準)", "4格"],
+        "default_value": "3格(標準)",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "hip_abduction_adduction_machine",
+    "name": "髖外展／內收機",
+    "short_name": "外展內收",
+    "category": "固定機械",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "mode_pin",
+        "label": "方向插銷",
+        "options": ["外展(臀中肌)", "內收(大腿內側)"],
+        "default_value": "外展(臀中肌)",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "hip_thrust_machine",
+    "name": "臀推機",
+    "short_name": "臀推機",
+    "category": "固定機械",
+    "uses_plates": true,
+    "default_bar_weight_kg": 20,
+    "adjustable_fields": [
+      {
+        "key": "belt_fit",
+        "label": "骨盆帶扣位",
+        "options": ["緊貼(短行程)", "標準", "寬鬆"],
+        "default_value": "標準",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "calf_raise_machine",
+    "name": "小腿提踵機",
+    "short_name": "提踵機",
+    "category": "固定機械",
+    "uses_plates": true,
+    "default_bar_weight_kg": 15,
+    "adjustable_fields": [
+      {
+        "key": "mode",
+        "label": "機台姿勢",
+        "options": ["站姿直腿", "坐姿屈膝"],
+        "default_value": "站姿直腿",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "pad_height",
+        "label": "壓墊高度",
+        "options": ["1格", "2格", "3格(標準)", "4格"],
+        "default_value": "3格(標準)",
+        "must_match_for_superset": true
+      }
+    ]
+  }
+]

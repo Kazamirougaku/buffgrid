@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lycan",
+    "name": "狼獸人",
+    "english_name": "Apex Lycan",
+    "tagline": "精實爆發・野性獵手體格",
+    "svg_file": "lycan.svg",
+    "accent_preview": "#F5B82E"
+  },
+  {
+    "id": "bear",
+    "name": "熊獸人",
+    "english_name": "Kodiak Titan",
+    "tagline": "重裝力量・厚實霸主體格",
+    "svg_file": "bear.svg",
+    "accent_preview": "#FF6B1A"
+  },
+  {
+    "id": "human_male",
+    "name": "肌肉男",
+    "english_name": "Pro Athlete",
+    "tagline": "經典健體・解剖學標準比例",
+    "svg_file": "human_male.svg",
+    "accent_preview": "#2BFF88"
+  }
+]

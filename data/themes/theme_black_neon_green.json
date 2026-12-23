@@ -1,0 +1,22 @@
+{
+  "id": "theme_black_neon_green",
+  "code_name": "theme_black_neon_green",
+  "name": "暗影螢光綠",
+  "tagline": "消光黑底 ＋ 萊姆螢光綠",
+  "bg_primary": "#0A0C0A",
+  "bg_surface": "#141814",
+  "bg_elevated": "#1D241E",
+  "text_primary": "#F3F8F2",
+  "text_secondary": "#96A896",
+  "border_subtle": "#29352A",
+  "accent_primary": "#B8FF2C",
+  "accent_secondary": "#FF4757",
+  "muscle_gradient": {
+    "fatigued_0": "#FF3B30",
+    "low_35": "#FF9500",
+    "mid_65": "#FACC15",
+    "ready_85": "#A3E635",
+    "full_100": "#22C55E",
+    "idle_glow": "#D4FF4D"
+  }
+}

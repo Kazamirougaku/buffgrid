@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" class="buffgrid-character-svg" data-character="lycan">
+  <defs>
+    <linearGradient id="lycan-fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3C4657"/>
+      <stop offset="100%" stop-color="#222833"/>
+    </linearGradient>
+    <linearGradient id="lycan-shorts" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2430"/>
+      <stop offset="100%" stop-color="#0E1117"/>
+    </linearGradient>
+    <linearGradient id="lycan-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#000000" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+
+  <!-- View Labels -->
+  <text x="160" y="22" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11" font-weight="700" letter-spacing="2">FRONT · 正面</text>
+  <text x="480" y="22" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11" font-weight="700" letter-spacing="2">BACK · 背面</text>
+
+  <!-- ==================== LAYER 1: BASE LAYER (Static Silhouette, Head, Fur, Gear) ==================== -->
+  <g id="base-layer">
+    <!-- FRONT BASE -->
+    <!-- Wolf Ears & Head -->
+    <polygon points="134,70 120,28 152,54" fill="#2A3240" stroke="#0B0D10" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="186,70 200,28 168,54" fill="#2A3240" stroke="#0B0D10" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="136,64 128,40 146,54" fill="#637085"/>
+    <polygon points="184,64 192,40 174,54" fill="#637085"/>
+    <!-- Head & Mane -->
+    <path d="M132,68 L122,86 L134,94 L128,108 L146,118 L160,124 L174,118 L192,108 L186,94 L198,86 L188,68 L172,54 L148,54 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Snout & Eyes -->
+    <polygon points="148,86 160,80 172,86 168,108 160,115 152,108" fill="#546175" stroke="#0B0D10" stroke-width="1.8"/>
+    <polygon points="154,102 166,102 160,110" fill="#0B0D10"/>
+    <polygon points="139,80 153,85 147,90 138,86" fill="#FFE066"/>
+    <polygon points="181,80 167,85 173,90 182,86" fill="#FFE066"/>
+    <!-- Neck & Torso Underlay -->
+    <path d="M142,116 L178,116 L216,138 L224,196 L196,268 L124,268 L96,196 L104,138 Z" fill="#1C222D"/>
+    <!-- Arms Base -->
+    <path d="M104,138 L78,184 L62,254 L76,268 L92,262 L106,204 Z" fill="#1C222D"/>
+    <path d="M216,138 L242,184 L258,254 L244,268 L228,262 L214,204 Z" fill="#1C222D"/>
+    <!-- Clawed Hands -->
+    <path d="M62,254 L53,276 L62,286 L74,284 L80,268 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M258,254 L267,276 L258,286 L246,284 L240,268 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2"/>
+    <!-- Legs Base -->
+    <path d="M124,268 L112,374 L118,468 L142,468 L152,374 L160,308 L168,374 L178,468 L202,468 L208,374 L196,268 Z" fill="#1C222D"/>
+    <!-- Streetwear Compression Shorts (Front) -->
+    <path d="M122,266 L198,266 L204,316 L165,316 L160,296 L155,316 L116,316 Z" fill="url(#lycan-shorts)" stroke="#0B0D10" stroke-width="2.2"/>
+    <rect x="122" y="266" width="76" height="9" rx="2" fill="#323C4E"/>
+    <line x1="126" y1="278" x2="122" y2="312" stroke="#F5B82E" stroke-width="2.5" opacity="0.85"/>
+    <line x1="194" y1="278" x2="198" y2="312" stroke="#F5B82E" stroke-width="2.5" opacity="0.85"/>
+    <!-- Feet / Claws (Front) -->
+    <path d="M116,466 L144,466 L146,492 L106,494 L112,478 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.2"/>
+    <path d="M176,466 L204,466 L208,478 L214,494 L174,492 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.2"/>
+
+    <!-- BACK BASE -->
+    <!-- Back Head & Wolf Ears -->
+    <polygon points="454,70 440,28 472,54" fill="#2A3240" stroke="#0B0D10" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="506,70 520,28 488,54" fill="#2A3240" stroke="#0B0D10" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M452,66 L444,92 L458,116 L480,122 L502,116 L516,92 L508,66 L492,52 L468,52 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.5"/>
+    <!-- Back Mane Spikes -->
+    <path d="M456,102 L480,126 L504,102 L494,118 L480,130 L466,118 Z" fill="#1C222D"/>
+    <!-- Back Torso & Limbs Underlay -->
+    <path d="M462,116 L498,116 L536,138 L544,196 L516,268 L444,268 L416,196 L424,138 Z" fill="#1C222D"/>
+    <path d="M424,138 L398,184 L382,254 L396,268 L412,262 L426,204 Z" fill="#1C222D"/>
+    <path d="M536,138 L562,184 L578,254 L564,268 L548,262 L534,204 Z" fill="#1C222D"/>
+    <path d="M382,254 L373,276 L382,286 L394,284 L400,268 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M578,254 L587,276 L578,286 L566,284 L560,268 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2"/>
+    <path d="M444,268 L432,374 L438,468 L462,468 L472,374 L480,310 L488,374 L498,468 L522,468 L528,374 L516,268 Z" fill="#1C222D"/>
+    <!-- Wolf Tail (behind legs, subtle outline) -->
+    <path d="M480,296 Q518,322 534,368 Q514,376 492,354 Q478,334 480,296 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.2" opacity="0.9"/>
+    <!-- Feet Back -->
+    <path d="M436,466 L464,466 L466,492 L434,492 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.2"/>
+    <path d="M496,466 L524,466 L526,492 L494,492 Z" fill="url(#lycan-fur)" stroke="#0B0D10" stroke-width="2.2"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MUSCLE FILL LAYER (27 Dynamic Zones) ==================== -->
+  <g id="muscle-fill-layer">
+    <!-- TRAPEZIUS UPPER (Front + Back) -->
+    <g data-zone="trapezius_upper" class="muscle-zone">
+      <path d="M142,118 L112,134 L126,142 L152,132 Z"/>
+      <path d="M178,118 L208,134 L194,142 L168,132 Z"/>
+      <path d="M464,116 L432,136 L456,148 L480,142 L504,148 L528,136 L496,116 Z"/>
+    </g>
+
+    <!-- DELTOID ANTERIOR (Front) -->
+    <g data-zone="deltoid_anterior" class="muscle-zone">
+      <path d="M106,136 Q94,148 94,168 L114,174 L122,146 Z"/>
+      <path d="M214,136 Q226,148 226,168 L206,174 L198,146 Z"/>
+    </g>
+
+    <!-- DELTOID LATERAL (Front + Back Outer Cap) -->
+    <g data-zone="deltoid_lateral" class="muscle-zone">
+      <path d="M104,134 Q82,144 82,172 L95,176 Q96,154 108,140 Z"/>
+      <path d="M216,134 Q238,144 238,172 L225,176 Q224,154 212,140 Z"/>
+      <path d="M424,136 Q404,148 404,174 L418,176 L428,144 Z"/>
+      <path d="M536,136 Q556,148 556,174 L542,176 L532,144 Z"/>
+    </g>
+
+    <!-- PEC CLAVICULAR (Upper Chest) -->
+    <g data-zone="pec_clavicular" class="muscle-zone">
+      <path d="M122,142 L158,142 L158,160 L118,158 Z"/>
+      <path d="M198,142 L162,142 L162,160 L202,158 Z"/>
+    </g>
+
+    <!-- PEC STERNOCOSTAL (Mid & Lower Chest) -->
+    <g data-zone="pec_sternocostal" class="muscle-zone">
+      <path d="M118,159 L158,161 L158,192 Q132,196 116,182 Z"/>
+      <path d="M202,159 L162,161 L162,192 Q188,196 204,182 Z"/>
+    </g>
+
+    <!-- SERRATUS ANTERIOR -->
+    <g data-zone="serratus_anterior" class="muscle-zone">
+      <path d="M116,184 L132,194 L134,222 L118,214 Z"/>
+      <path d="M204,184 L188,194 L186,222 L202,214 Z"/>
+    </g>
+
+    <!-- RECTUS ABDOMINIS -->
+    <g data-zone="rectus_abdominis" class="muscle-zone">
+      <path d="M142,194 L158,194 L158,266 L144,264 Z"/>
+      <path d="M178,194 L162,194 L162,266 L176,264 Z"/>
+    </g>
+
+    <!-- OBLIQUES -->
+    <g data-zone="obliques" class="muscle-zone">
+      <path d="M120,214 L141,208 L143,266 L124,264 Z"/>
+      <path d="M200,214 L179,208 L177,266 L196,264 Z"/>
+    </g>
+
+    <!-- BICEPS (Merged Long & Short Head) -->
+    <g data-zone="biceps" class="muscle-zone">
+      <path d="M94,174 L112,176 L104,216 L88,214 Z"/>
+      <path d="M226,174 L208,176 L216,216 L232,214 Z"/>
+    </g>
+
+    <!-- BRACHIALIS -->
+    <g data-zone="brachialis" class="muscle-zone">
+      <path d="M84,176 L94,176 L88,214 L78,212 Z"/>
+      <path d="M236,176 L226,176 L232,214 L242,212 Z"/>
+    </g>
+
+    <!-- BRACHIORADIALIS -->
+    <g data-zone="brachioradialis" class="muscle-zone">
+      <path d="M77,214 L90,216 L76,254 L64,250 Z"/>
+      <path d="M243,214 L230,216 L244,254 L256,250 Z"/>
+    </g>
+
+    <!-- FOREARM FLEXORS -->
+    <g data-zone="forearm_flexors" class="muscle-zone">
+      <path d="M90,216 L102,218 L88,260 L76,256 Z"/>
+      <path d="M230,216 L218,218 L232,260 L244,256 Z"/>
+    </g>
+
+    <!-- QUADRICEPS (Merged Rectus Femoris + Vastus Group) -->
+    <g data-zone="quadriceps" class="muscle-zone">
+      <path d="M116,316 L146,316 L146,386 L120,384 Q110,350 116,316 Z"/>
+      <path d="M204,316 L174,316 L174,386 L200,384 Q210,350 204,316 Z"/>
+    </g>
+
+    <!-- HIP ADDUCTORS -->
+    <g data-zone="hip_adductors" class="muscle-zone">
+      <path d="M147,316 L157,316 L152,374 L146,374 Z"/>
+      <path d="M173,316 L163,316 L168,374 L174,374 Z"/>
+    </g>
+
+    <!-- TIBIALIS ANTERIOR -->
+    <g data-zone="tibialis_anterior" class="muscle-zone">
+      <path d="M118,392 L134,394 L132,464 L118,464 Z"/>
+      <path d="M202,392 L186,394 L188,464 L202,464 Z"/>
+    </g>
+
+    <!-- ===== BACK VIEW MUSCLES ===== -->
+    <!-- DELTOID POSTERIOR -->
+    <g data-zone="deltoid_posterior" class="muscle-zone">
+      <path d="M428,142 L446,148 L442,174 L418,174 Z"/>
+      <path d="M532,142 L514,148 L518,174 L542,174 Z"/>
+    </g>
+
+    <!-- TRAPEZIUS MID & LOWER -->
+    <g data-zone="trapezius_mid_lower" class="muscle-zone">
+      <path d="M456,148 L480,142 L504,148 L508,186 L480,224 L452,186 Z"/>
+    </g>
+
+    <!-- TERES MAJOR -->
+    <g data-zone="teres_major" class="muscle-zone">
+      <path d="M438,174 L456,174 L456,196 L434,192 Z"/>
+      <path d="M522,174 L504,174 L504,196 L526,192 Z"/>
+    </g>
+
+    <!-- LATISSIMUS DORSI -->
+    <g data-zone="latissimus_dorsi" class="muscle-zone">
+      <path d="M434,192 L462,196 L474,236 L464,258 L444,244 Z"/>
+      <path d="M526,192 L498,196 L486,236 L496,258 L516,244 Z"/>
+    </g>
+
+    <!-- ERECTOR SPINAE -->
+    <g data-zone="erector_spinae" class="muscle-zone">
+      <path d="M466,222 L479,224 L479,272 L462,272 Z"/>
+      <path d="M494,222 L481,224 L481,272 L498,272 Z"/>
+    </g>
+
+    <!-- TRICEPS (Merged Long + Lateral/Medial) -->
+    <g data-zone="triceps" class="muscle-zone">
+      <path d="M406,174 L430,176 L422,218 L398,214 Z"/>
+      <path d="M554,174 L530,176 L538,218 L562,214 Z"/>
+    </g>
+
+    <!-- FOREARM EXTENSORS -->
+    <g data-zone="forearm_extensors" class="muscle-zone">
+      <path d="M398,216 L418,220 L402,262 L384,254 Z"/>
+      <path d="M562,216 L542,220 L558,262 L576,254 Z"/>
+    </g>
+
+    <!-- GLUTEUS MEDIUS -->
+    <g data-zone="gluteus_medius" class="muscle-zone">
+      <path d="M442,262 L466,268 L458,284 L438,284 Z"/>
+      <path d="M518,262 L494,268 L502,284 L522,284 Z"/>
+    </g>
+
+    <!-- GLUTEUS MAXIMUS -->
+    <g data-zone="gluteus_maximus" class="muscle-zone">
+      <path d="M440,284 L478,276 L478,324 Q452,330 436,314 Z"/>
+      <path d="M520,284 L482,276 L482,324 Q508,330 524,314 Z"/>
+    </g>
+
+    <!-- HAMSTRINGS -->
+    <g data-zone="hamstrings" class="muscle-zone">
+      <path d="M438,322 L474,324 L468,390 L438,388 Z"/>
+      <path d="M522,322 L486,324 L492,390 L522,388 Z"/>
+    </g>
+
+    <!-- GASTROCNEMIUS (Back Diamond + Front Inner Peek) -->
+    <g data-zone="gastrocnemius" class="muscle-zone">
+      <path d="M135,394 L148,396 L144,442 L134,438 Z"/>
+      <path d="M185,394 L172,396 L176,442 L186,438 Z"/>
+      <path d="M438,396 L468,396 L464,438 L440,436 Z"/>
+      <path d="M522,396 L492,396 L496,438 L520,436 Z"/>
+    </g>
+
+    <!-- SOLEUS -->
+    <g data-zone="soleus" class="muscle-zone">
+      <path d="M440,436 L464,438 L460,466 L440,466 Z"/>
+      <path d="M520,436 L496,438 L500,466 L520,466 Z"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: SHADING & LINEART OVERLAY ==================== -->
+  <g id="shading-lineart-overlay" pointer-events="none">
+    <!-- Semi-transparent 3D Cel-Shading -->
+    <path d="M116,142 L204,142 L202,266 L118,266 Z" fill="url(#lycan-shade)" opacity="0.55"/>
+    <path d="M428,140 L532,140 L524,390 L436,390 Z" fill="url(#lycan-shade)" opacity="0.55"/>
+    <!-- Comic Muscle Definition & Ink Lineart (Front) -->
+    <g fill="none" stroke="#090B0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+      <line x1="160" y1="142" x2="160" y2="266"/>
+      <path d="M118,160 L202,160"/>
+      <path d="M118,184 Q140,196 160,190 Q180,196 202,184"/>
+      <line x1="144" y1="212" x2="176" y2="212"/>
+      <line x1="145" y1="230" x2="175" y2="230"/>
+      <line x1="146" y1="248" x2="174" y2="248"/>
+      <path d="M120,196 L131,202 M121,206 L132,212"/>
+      <path d="M200,196 L189,202 M199,206 L188,212"/>
+      <path d="M130,322 L134,376 M190,322 L186,376"/>
+      <path d="M122,386 Q134,394 146,386 M174,386 Q186,394 198,386"/>
+      <!-- Back Ink Lineart -->
+      <line x1="480" y1="140" x2="480" y2="324"/>
+      <path d="M452,186 L480,224 L508,186"/>
+      <path d="M440,284 Q460,276 480,282 Q500,276 520,284"/>
+      <path d="M438,320 Q458,332 478,322 M522,320 Q502,332 482,322"/>
+      <line x1="454" y1="330" x2="452" y2="386"/>
+      <line x1="506" y1="330" x2="508" y2="386"/>
+      <path d="M440,420 Q454,432 466,420 M494,420 Q506,432 520,420"/>
+    </g>
+    <!-- Rim Highlights -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.28">
+      <path d="M90,146 Q86,160 88,170"/>
+      <path d="M230,146 Q234,160 232,170"/>
+      <path d="M126,150 L150,150 M170,150 L194,150"/>
+      <path d="M122,328 L124,368 M198,328 L196,368"/>
+      <path d="M446,294 Q460,288 470,294 M490,294 Q500,288 514,294"/>
+    </g>
+  </g>
+</svg>

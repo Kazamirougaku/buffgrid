@@ -1,0 +1,22 @@
+{
+  "id": "theme_black_gold",
+  "code_name": "theme_black_gold",
+  "name": "碳纖黑金",
+  "tagline": "碳纖黑底 ＋ 金屬賽道金",
+  "bg_primary": "#0B0D10",
+  "bg_surface": "#151921",
+  "bg_elevated": "#1E2430",
+  "text_primary": "#F5F7FA",
+  "text_secondary": "#9AA4B5",
+  "border_subtle": "#2A3140",
+  "accent_primary": "#F5B82E",
+  "accent_secondary": "#FF5A36",
+  "muscle_gradient": {
+    "fatigued_0": "#E53935",
+    "low_35": "#F97316",
+    "mid_65": "#EAB308",
+    "ready_85": "#84CC16",
+    "full_100": "#22C55E",
+    "idle_glow": "#FFD54F"
+  }
+}

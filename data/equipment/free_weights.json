@@ -1,0 +1,106 @@
+[
+  {
+    "id": "barbell",
+    "name": "自由槓鈴＋深蹲／臥推架",
+    "short_name": "自由槓",
+    "category": "自由重量",
+    "uses_plates": true,
+    "default_bar_weight_kg": 20,
+    "adjustable_fields": [
+      {
+        "key": "rack_height",
+        "label": "架槓高度",
+        "options": ["臥推位", "深蹲／肩推位", "地面起始", "膝上防墜位"],
+        "default_value": "臥推位",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "bench_angle",
+        "label": "訓練椅角度",
+        "options": ["無椅(站姿)", "平板 0°", "上斜 30°", "高上斜 45°", "下斜 -15°"],
+        "default_value": "平板 0°",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "dumbbell",
+    "name": "啞鈴＋可調重訓椅",
+    "short_name": "啞鈴",
+    "category": "自由重量",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "bench_angle",
+        "label": "椅背角度",
+        "options": ["無椅(站姿)", "平板 0°", "微上斜 15°", "上斜 30°", "高上斜 45°", "直立 75°-85°"],
+        "default_value": "無椅(站姿)",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "seat_notch",
+        "label": "座墊格數",
+        "options": ["平放", "1格微抬", "2格防滑"],
+        "default_value": "平放",
+        "must_match_for_superset": false
+      }
+    ]
+  },
+  {
+    "id": "ez_bar",
+    "name": "EZ 曲槓",
+    "short_name": "EZ曲槓",
+    "category": "自由重量",
+    "uses_plates": true,
+    "default_bar_weight_kg": 10,
+    "adjustable_fields": [
+      {
+        "key": "support",
+        "label": "支撐配置",
+        "options": ["站姿自由", "牧師椅", "平板椅仰臥"],
+        "default_value": "站姿自由",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "smith_machine",
+    "name": "史密斯機械",
+    "short_name": "史密斯",
+    "category": "自由重量",
+    "uses_plates": true,
+    "default_bar_weight_kg": 15,
+    "adjustable_fields": [
+      {
+        "key": "bench_angle",
+        "label": "椅背角度",
+        "options": ["站姿無椅", "平板 0°", "上斜 30°", "肩推 75°"],
+        "default_value": "上斜 30°",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "safety_stop",
+        "label": "安全插銷",
+        "options": ["低位", "中位", "高位"],
+        "default_value": "中位",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
+    "id": "kettlebell",
+    "name": "壺鈴／地雷管",
+    "short_name": "壺鈴",
+    "category": "自由重量",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "hold_style",
+        "label": "持握方式",
+        "options": ["雙手標準", "單手不對稱", "高腳杯抱姿"],
+        "default_value": "雙手標準",
+        "must_match_for_superset": false
+      }
+    ]
+  }
+]

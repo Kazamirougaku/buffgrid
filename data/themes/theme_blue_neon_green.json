@@ -1,0 +1,22 @@
+{
+  "id": "theme_blue_neon_green",
+  "code_name": "theme_blue_neon_green",
+  "name": "午夜賽道綠",
+  "tagline": "午夜海軍藍底 ＋ 賽道螢光綠",
+  "bg_primary": "#07131E",
+  "bg_surface": "#0E2233",
+  "bg_elevated": "#163147",
+  "text_primary": "#EFF7FF",
+  "text_secondary": "#8DAAC4",
+  "border_subtle": "#224663",
+  "accent_primary": "#2BFF88",
+  "accent_secondary": "#FF5E7E",
+  "muscle_gradient": {
+    "fatigued_0": "#F43F5E",
+    "low_35": "#FB923C",
+    "mid_65": "#FDE047",
+    "ready_85": "#4ADE80",
+    "full_100": "#2BFF88",
+    "idle_glow": "#7DF9FF"
+  }
+}
