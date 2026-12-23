@@ -1,9 +1,33 @@
 [
   {
+    "id": "smith_machine",
+    "name": "史密斯機械",
+    "short_name": "史密斯",
+    "category": "固定軌跡",
+    "uses_plates": true,
+    "default_bar_weight_kg": 15,
+    "adjustable_fields": [
+      {
+        "key": "bench_angle",
+        "label": "椅背角度",
+        "options": ["站姿無椅", "平板 0°", "上斜 30°", "肩推 75°"],
+        "default_value": "上斜 30°",
+        "must_match_for_superset": true
+      },
+      {
+        "key": "safety_stop",
+        "label": "安全插銷",
+        "options": ["低位", "中位", "高位"],
+        "default_value": "中位",
+        "must_match_for_superset": true
+      }
+    ]
+  },
+  {
     "id": "chest_press_machine",
     "name": "坐姿胸推機",
     "short_name": "胸推機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -26,7 +50,7 @@
     "id": "pec_deck_machine",
     "name": "蝴蝶機（夾胸／反向飛鳥）",
     "short_name": "蝴蝶機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -49,7 +73,7 @@
     "id": "shoulder_press_machine",
     "name": "坐姿肩推機",
     "short_name": "肩推機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -72,7 +96,7 @@
     "id": "chest_supported_row_machine",
     "name": "胸靠划船機／T槓",
     "short_name": "胸靠划船",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": true,
     "default_bar_weight_kg": 10,
     "adjustable_fields": [
@@ -96,7 +120,7 @@
     "id": "leg_press_machine",
     "name": "45° 腿推機",
     "short_name": "腿推機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": true,
     "default_bar_weight_kg": 45,
     "adjustable_fields": [
@@ -127,7 +151,7 @@
     "id": "hack_squat_machine",
     "name": "哈克深蹲機",
     "short_name": "哈克深蹲",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": true,
     "default_bar_weight_kg": 30,
     "adjustable_fields": [
@@ -151,7 +175,7 @@
     "id": "leg_extension_machine",
     "name": "坐姿腿屈伸機",
     "short_name": "腿屈伸",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -174,7 +198,7 @@
     "id": "leg_curl_machine",
     "name": "腿後彎舉機",
     "short_name": "腿彎舉",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -197,7 +221,7 @@
     "id": "hip_abduction_adduction_machine",
     "name": "髖外展／內收機",
     "short_name": "外展內收",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -213,7 +237,7 @@
     "id": "hip_thrust_machine",
     "name": "臀推機",
     "short_name": "臀推機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": true,
     "default_bar_weight_kg": 20,
     "adjustable_fields": [
@@ -230,7 +254,7 @@
     "id": "calf_raise_machine",
     "name": "小腿提踵機",
     "short_name": "提踵機",
-    "category": "固定機械",
+    "category": "固定軌跡",
     "uses_plates": true,
     "default_bar_weight_kg": 15,
     "adjustable_fields": [

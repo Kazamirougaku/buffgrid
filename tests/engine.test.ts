@@ -15,7 +15,9 @@ import {
   buildPrefilledDraft,
   buildTacticalRecommendations,
   canPairAsNoAdjustSuperset,
+  cycleExercisePriority,
   getExerciseHistoricalAvgVolumeKg,
+  getPrimaryMuscleId,
   isCompoundExercise,
 } from '../src/engine/dispatch';
 import { MUSCLE_UI_GROUPS } from '../src/data/muscleGroups';
@@ -134,6 +136,10 @@ describe('1. Data-Driven Architecture & Schema Integrity', () => {
       expect(coveredMuscles.has(m.id), `No exercise targets muscle ${m.id}`).toBe(true);
     }
     expect(EQUIPMENT_LIST.length).toBeGreaterThanOrEqual(15);
+    const validCategories = new Set(['自由重量', '固定軌跡', '滑輪']);
+    for (const eq of EQUIPMENT_LIST) {
+      expect(validCategories.has(eq.category), `Unexpected category ${eq.category} on ${eq.id}`).toBe(true);
+    }
   });
 });
 
@@ -304,8 +310,12 @@ describe('4. Tactical Dispatch, Zero-Adjust Supersets, Arm Finisher Lock & Progr
     expect(unlockedDispatch.task_pool.arm_finisher_active).toBe(true);
     expect(unlockedDispatch.singles.some((s) => s.is_arm_finisher)).toBe(true);
 
-    // Deprioritized exercise is NOT blacklisted — remains at bottom
-    const deprioDispatch = buildTacticalRecommendations({
+    // Priority 3-stage cycle & ranking
+    expect(cycleExercisePriority('high')).toBe('medium');
+    expect(cycleExercisePriority('medium')).toBe('low');
+    expect(cycleExercisePriority('low')).toBe('high');
+
+    const prioDispatch = buildTacticalRecommendations({
       gym,
       recoveryMap: freshRecovery,
       prefs: {
@@ -313,16 +323,40 @@ describe('4. Tactical Dispatch, Zero-Adjust Supersets, Arm Finisher Lock & Progr
           exercise_id: 'barbell_flat_bench_press',
           unit: 'kg',
           custom_settings: {},
-          deprioritized: true,
+          priority: 'low',
+        },
+        barbell_decline_bench_press: {
+          exercise_id: 'barbell_decline_bench_press',
+          unit: 'kg',
+          custom_settings: {},
+          priority: 'high',
         },
       },
       selectedEquipmentIds: ['barbell'],
       temporarilyOccupiedIds: [],
       armFinisherManualUnlock: false,
+      poolMode: 'large',
     });
-    const last = deprioDispatch.singles[deprioDispatch.singles.length - 1];
+    expect(prioDispatch.singles[0].exercise.id).toBe('barbell_decline_bench_press');
+    expect(prioDispatch.singles[0].priority).toBe('high');
+    const last = prioDispatch.singles[prioDispatch.singles.length - 1];
     expect(last.exercise.id).toBe('barbell_flat_bench_press');
-    expect(last.deprioritized).toBe(true);
+    expect(last.priority).toBe('low');
+
+    // Pool mode separation: large vs aux_core
+    const auxDispatch = buildTacticalRecommendations({
+      gym,
+      recoveryMap: freshRecovery,
+      prefs: {},
+      selectedEquipmentIds: [],
+      temporarilyOccupiedIds: [],
+      armFinisherManualUnlock: true,
+      poolMode: 'aux_core',
+    });
+    expect(auxDispatch.singles.some((s) => s.is_arm_finisher)).toBe(true);
+    expect(
+      auxDispatch.singles.every((s) => MUSCLE_MAP[getPrimaryMuscleId(s.exercise)]?.tier !== 'large')
+    ).toBe(true);
   });
 
   it('auto bumps weight after had_reserve, holds after just_right, and guards against volume drop', () => {

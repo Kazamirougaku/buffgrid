@@ -1,9 +1,9 @@
 [
   {
     "id": "pullup_dip_rack",
-    "name": "引體向上／雙槓撐體架",
+    "name": "引體向上／雙槓撐體架（自身重量）",
     "short_name": "單雙槓架",
-    "category": "徒手支架",
+    "category": "自由重量",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -24,9 +24,9 @@
   },
   {
     "id": "roman_chair_mat",
-    "name": "45° 羅馬椅／地墊區",
+    "name": "45° 羅馬椅／地墊區（自身重量）",
     "short_name": "羅馬椅/墊",
-    "category": "徒手支架",
+    "category": "自由重量",
     "uses_plates": false,
     "adjustable_fields": [
       {

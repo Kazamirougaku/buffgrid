@@ -6,19 +6,18 @@ import {
   Dumbbell,
   Layers,
   ListChecks,
-  Lock,
   Play,
   Target,
-  Unlock,
   X,
   Zap,
 } from 'lucide-react';
 import { MUSCLE_UI_GROUPS, getMuscleUiGroup } from '../data/muscleGroups';
-import { EQUIPMENT_LIST, EQUIPMENT_MAP, MUSCLES, MUSCLE_MAP } from '../data/registry';
+import { MUSCLES, MUSCLE_MAP } from '../data/registry';
 import { buildTacticalRecommendations } from '../engine/dispatch';
 import { getRecoveryColor } from '../engine/recovery';
 import type {
   ActiveWorkoutState,
+  EquipmentDefinition,
   ExerciseDefinition,
   ExerciseUserPreference,
   GymProfile,
@@ -27,17 +26,20 @@ import type {
   SupersetRecommendation,
   ThemeConfig,
 } from '../types/domain';
+import { PRIORITY_LABELS } from './ExerciseDetailModal';
+
+const CATEGORY_ORDER = ['自由重量', '固定軌跡', '滑輪'];
 
 interface DispatchTabProps {
   theme: ThemeConfig;
   gyms: GymProfile[];
   activeGym: GymProfile;
+  equipmentList: EquipmentDefinition[];
+  equipmentMap: Record<string, EquipmentDefinition>;
   onChangeGym: (gymId: string) => void;
   recoveryMap: Record<string, MuscleRecoveryStatus>;
   prefs: Record<string, ExerciseUserPreference>;
   activeWorkout: ActiveWorkoutState | null;
-  armFinisherManualUnlock: boolean;
-  onToggleArmFinisherUnlock: () => void;
   onStartSingleExercise: (exercise: ExerciseDefinition) => void;
   onStartSuperset: (superset: SupersetRecommendation) => void;
   onResumeActiveDraft: () => void;
@@ -48,19 +50,22 @@ export function DispatchTab({
   theme,
   gyms,
   activeGym,
+  equipmentList,
+  equipmentMap,
   onChangeGym,
   recoveryMap,
   prefs,
   activeWorkout,
-  armFinisherManualUnlock,
-  onToggleArmFinisherUnlock,
   onStartSingleExercise,
   onStartSuperset,
   onResumeActiveDraft,
   onFinishWorkoutSession,
 }: DispatchTabProps) {
+  // Active Task Pool toggle ('large' <-> 'aux_core')
+  const [poolMode, setPoolMode] = useState<'large' | 'aux_core'>('large');
   // Exclusive single-select equipment filter: null = 全部
   const [selectedEquipmentId, setSelectedEquipmentId] = useState<string | null>(null);
+  // Pop-out task pool checklist modal
   const [poolModalTab, setPoolModalTab] = useState<'large' | 'aux_core' | null>(null);
 
   const trainedExercisesInSession = useMemo(() => {
@@ -80,25 +85,40 @@ export function DispatchTab({
         prefs,
         selectedEquipmentIds: selectedEquipmentId ? [selectedEquipmentId] : [],
         temporarilyOccupiedIds: [],
-        armFinisherManualUnlock,
+        armFinisherManualUnlock: poolMode === 'aux_core',
+        poolMode,
         alreadyHitMuscleIds: new Set(),
+        equipmentMap,
       }),
-    [activeGym, recoveryMap, prefs, selectedEquipmentId, armFinisherManualUnlock]
+    [activeGym, recoveryMap, prefs, selectedEquipmentId, poolMode, equipmentMap]
   );
 
-  const availableEquipmentInGym = useMemo(
-    () => EQUIPMENT_LIST.filter((eq) => (activeGym.equipment_stock[eq.id] ?? 0) > 0),
-    [activeGym]
-  );
+  // Group available gym equipment into 自由重量 / 固定軌跡 / 滑輪 (+ any custom folder categories)
+  const groupedEquipment = useMemo(() => {
+    const available = equipmentList.filter((eq) => {
+      const stock = activeGym.equipment_stock[eq.id];
+      // Newly added equipment files in /data/equipment/ default to available in full commercial gym
+      if (stock === undefined) return activeGym.id === 'commercial_full';
+      return stock > 0;
+    });
 
-  const totalLargeCount = useMemo(
-    () => MUSCLES.filter((m) => m.tier === 'large').length,
-    []
-  );
-  const totalAuxCoreCount = useMemo(
-    () => MUSCLES.filter((m) => m.tier !== 'large').length,
-    []
-  );
+    const catNames = Array.from(
+      new Set([
+        ...CATEGORY_ORDER,
+        ...available.map((e) => e.category),
+      ])
+    );
+
+    return catNames
+      .map((cat) => ({
+        category: cat,
+        items: available.filter((e) => e.category === cat),
+      }))
+      .filter((g) => g.items.length > 0);
+  }, [equipmentList, activeGym]);
+
+  const totalLargeCount = useMemo(() => MUSCLES.filter((m) => m.tier === 'large').length, []);
+  const totalAuxCoreCount = useMemo(() => MUSCLES.filter((m) => m.tier !== 'large').length, []);
 
   const poolModalGroups = useMemo(() => {
     if (!poolModalTab) return [];
@@ -162,7 +182,7 @@ export function DispatchTab({
   };
 
   const renderExerciseBar = (rec: SingleRecommendation) => {
-    const eq = EQUIPMENT_MAP[rec.exercise.equipment_id];
+    const eq = equipmentMap[rec.exercise.equipment_id];
     const doneInSession = trainedExercisesInSession.has(rec.exercise.id);
     return (
       <button
@@ -175,15 +195,19 @@ export function DispatchTab({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 10,
-          opacity: rec.deprioritized ? 0.62 : 1,
+          opacity: rec.priority === 'low' ? 0.62 : 1,
         }}
       >
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 800, fontSize: 14 }}>{rec.exercise.names.zh}</span>
             <span className="badge">{eq?.short_name ?? rec.exercise.equipment_id}</span>
+            {rec.priority !== 'medium' && (
+              <span className={`badge priority-${rec.priority}`}>
+                {PRIORITY_LABELS[rec.priority]}
+              </span>
+            )}
             {doneInSession && <span className="badge badge-accent">本次已練</span>}
-            {rec.deprioritized && <span className="badge badge-warn">已降權</span>}
           </div>
           {renderMuscleRecoveryTags(rec.exercise)}
         </div>
@@ -243,114 +267,44 @@ export function DispatchTab({
         </div>
       </section>
 
-      {/* Task Pools (Pop-out Trigger Cards) + Arm Finisher Lock */}
+      {/* Muscle Task Pool: Full-area Left/Right Toggle Tab + "檢視清單" Pop-out Button */}
       <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div className="section-header" style={{ marginBottom: 0 }}>
           <div className="section-title">
             <ListChecks size={15} color={theme.accent_primary} />
             肌群任務池（≥85% 恢復）
           </div>
-          <span className="muted">點擊展開分類清單</span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <button
             type="button"
-            className="card-elevated clickable-card"
-            onClick={() => setPoolModalTab('large')}
-            style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+            className="btn btn-secondary btn-sm"
+            onClick={() => setPoolModalTab(poolMode)}
           >
-            <div style={{ fontSize: 12, fontWeight: 800, color: theme.accent_primary }}>
-              大肌群任務池
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 18, fontWeight: 900 }}>
-                {dispatch.task_pool.large_ready.length}
-                <span className="muted" style={{ fontSize: 12, fontWeight: 600 }}>
-                  {' '}/ {totalLargeCount}
-                </span>
-              </span>
-              <ChevronRight size={15} color="var(--text-secondary)" />
-            </div>
-          </button>
-
-          <button
-            type="button"
-            className="card-elevated clickable-card"
-            onClick={() => setPoolModalTab('aux_core')}
-            style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
-          >
-            <div style={{ fontSize: 12, fontWeight: 800, color: theme.accent_primary }}>
-              輔助與核心肌群任務池
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 18, fontWeight: 900 }}>
-                {dispatch.task_pool.aux_core_ready.length}
-                <span className="muted" style={{ fontSize: 12, fontWeight: 600 }}>
-                  {' '}/ {totalAuxCoreCount}
-                </span>
-              </span>
-              <ChevronRight size={15} color="var(--text-secondary)" />
-            </div>
+            檢視清單
           </button>
         </div>
 
-        {/* Arm Finisher Lock Strip */}
-        <div
-          className="card-elevated"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 10,
-            padding: '10px 12px',
-          }}
+        <button
+          type="button"
+          className="pool-toggle-bar"
+          aria-label="切換大肌群與輔助核心任務池"
+          onClick={() => setPoolMode((prev) => (prev === 'large' ? 'aux_core' : 'large'))}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            {dispatch.task_pool.arm_finisher_active ? (
-              <Unlock size={16} color={theme.accent_primary} />
-            ) : (
-              <Lock size={16} color={theme.accent_secondary} />
-            )}
-            <div>
-              <div style={{ fontSize: 12, fontWeight: 800 }}>
-                手臂收尾區（{dispatch.task_pool.arm_finisher_ready.length} 條就緒）
-              </div>
-              <div className="muted" style={{ fontSize: 11 }}>
-                {dispatch.task_pool.arm_finisher_auto_unlocked
-                  ? '無待練上肢協同主肌群，已自動解鎖'
-                  : dispatch.task_pool.arm_finisher_active
-                    ? '已手動解鎖：清單納入二三頭與前臂孤立動作'
-                    : `防呆鎖定中（尚有 ${dispatch.task_pool.remaining_synergist_muscles.length} 條上肢協同肌群就緒）`}
-              </div>
-            </div>
-          </div>
-
-          {!dispatch.task_pool.arm_finisher_auto_unlocked && (
-            <button
-              className={`btn btn-sm ${
-                dispatch.task_pool.arm_finisher_active ? 'btn-secondary' : 'btn-primary'
-              }`}
-              style={{ width: 92, flexShrink: 0 }}
-              onClick={onToggleArmFinisherUnlock}
-            >
-              {dispatch.task_pool.arm_finisher_active ? '重新鎖定' : '解鎖收尾'}
-            </button>
-          )}
-        </div>
+          <span className={`pool-toggle-option ${poolMode === 'large' ? 'active' : ''}`}>
+            大肌群 ({dispatch.task_pool.large_ready.length}/{totalLargeCount})
+          </span>
+          <span className={`pool-toggle-option ${poolMode === 'aux_core' ? 'active' : ''}`}>
+            輔助與核心 ({dispatch.task_pool.aux_core_ready.length}/{totalAuxCoreCount})
+          </span>
+        </button>
       </section>
 
-      {/* Target Open Equipment Exclusive Filter (wrapped cleanly, no horizontal overflow) */}
-      <section className="card">
-        <div className="section-header" style={{ marginBottom: 8 }}>
+      {/* Target Open Equipment Exclusive Filter (Categorized into 自由重量 / 固定軌跡 / 滑輪) */}
+      <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="section-header" style={{ marginBottom: 0 }}>
           <div className="section-title">
             <Dumbbell size={15} color={theme.accent_primary} />
             目標空機台
           </div>
-          <span className="muted">單選排他篩選</span>
-        </div>
-
-        <div className="chip-row">
           <button
             type="button"
             className={`chip ${selectedEquipmentId === null ? 'active' : ''}`}
@@ -358,23 +312,35 @@ export function DispatchTab({
           >
             全部
           </button>
-          {availableEquipmentInGym.map((eq) => {
-            const isSelected = selectedEquipmentId === eq.id;
-            return (
-              <button
-                key={eq.id}
-                type="button"
-                className={`chip ${isSelected ? 'active' : ''}`}
-                onClick={() => setSelectedEquipmentId((prev) => (prev === eq.id ? null : eq.id))}
-              >
-                {eq.short_name}
-              </button>
-            );
-          })}
+        </div>
+
+        <div className="eq-group-list">
+          {groupedEquipment.map((group) => (
+            <div key={group.category} className="eq-group-row">
+              <div className="eq-group-label">{group.category}</div>
+              <div className="chip-row">
+                {group.items.map((eq) => {
+                  const isSelected = selectedEquipmentId === eq.id;
+                  return (
+                    <button
+                      key={eq.id}
+                      type="button"
+                      className={`chip ${isSelected ? 'active' : ''}`}
+                      onClick={() =>
+                        setSelectedEquipmentId((prev) => (prev === eq.id ? null : eq.id))
+                      }
+                    >
+                      {eq.short_name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* 1. Supersets (Entire bar clickable) */}
+      {/* 1. Supersets */}
       {dispatch.supersets.length > 0 && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div className="section-header" style={{ marginBottom: 0 }}>
@@ -459,24 +425,24 @@ export function DispatchTab({
 
       {dispatch.compounds.length === 0 && dispatch.isolations.length === 0 && (
         <div className="card" style={{ textAlign: 'center', padding: 24 }}>
-          <div style={{ fontWeight: 800, marginBottom: 4 }}>此機台目前無對應任務動作</div>
+          <div style={{ fontWeight: 800, marginBottom: 4 }}>此機台於目前任務池無對應動作</div>
           <div className="muted">
-            可切換其他目標空機台，或於上方點選「解鎖收尾」納入孤立手臂動作
+            可切換上方任務池（大肌群 ⇄ 輔助與核心）或改選其他目標空機台
           </div>
         </div>
       )}
 
-      {/* Pop-Out Modal: Categorized Task Pool List */}
+      {/* Pop-Out Modal: Categorized Task Pool List (opened via 檢視清單) */}
       {poolModalTab && (
         <div className="modal-backdrop center" onClick={() => setPoolModalTab(null)}>
           <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
-            <div className="section-header" style={{ marginBottom: 0 }}>
+            <div className="section-header" style={{ marginBottom: 0, alignItems: 'center' }}>
               <div className="section-title">
                 <ListChecks size={16} color={theme.accent_primary} />
                 {poolModalTab === 'large' ? '大肌群任務池' : '輔助與核心肌群任務池'}
               </div>
-              <button className="icon-btn" aria-label="關閉任務池" onClick={() => setPoolModalTab(null)}>
-                <X size={16} />
+              <button className="icon-btn-compact" aria-label="關閉任務池" onClick={() => setPoolModalTab(null)}>
+                <X size={14} />
               </button>
             </div>
 
@@ -497,7 +463,7 @@ export function DispatchTab({
 
             {poolModalGroups.length === 0 ? (
               <div className="muted" style={{ textAlign: 'center', padding: '18px 0' }}>
-                目前無 ≥85% 就緒肌群，建議休息或切換另一任務池。
+                目前無 ≥85% 就緒肌群。
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

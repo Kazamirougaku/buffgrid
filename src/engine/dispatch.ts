@@ -1,8 +1,10 @@
 import { EQUIPMENT_MAP, EXERCISES, EXERCISE_MAP, MUSCLE_MAP } from '../data/registry';
 import type {
   ActiveExerciseDraft,
+  EquipmentDefinition,
   ExerciseDefinition,
   ExerciseLogEntry,
+  ExercisePriority,
   ExerciseUserPreference,
   GymProfile,
   MuscleRecoveryStatus,
@@ -86,6 +88,18 @@ export function buildTaskPool(
     arm_finisher_active,
     remaining_synergist_muscles,
   };
+}
+
+export function getExercisePriority(pref?: ExerciseUserPreference): ExercisePriority {
+  if (pref?.priority) return pref.priority;
+  if (pref?.deprioritized) return 'low';
+  return 'medium';
+}
+
+export function cycleExercisePriority(current: ExercisePriority): ExercisePriority {
+  if (current === 'high') return 'medium';
+  if (current === 'medium') return 'low';
+  return 'high';
 }
 
 export function getEffectiveExerciseSettings(
@@ -184,8 +198,10 @@ export function buildTacticalRecommendations(params: {
   selectedEquipmentIds: string[];
   temporarilyOccupiedIds: string[];
   armFinisherManualUnlock: boolean;
+  poolMode?: 'all' | 'large' | 'aux_core';
   alreadyHitMuscleIds?: Set<string>;
   exercises?: ExerciseDefinition[];
+  equipmentMap?: Record<string, EquipmentDefinition>;
 }): TacticalDispatchOutput {
   const {
     gym,
@@ -194,16 +210,26 @@ export function buildTacticalRecommendations(params: {
     selectedEquipmentIds,
     temporarilyOccupiedIds,
     armFinisherManualUnlock,
+    poolMode = 'all',
     alreadyHitMuscleIds = new Set(),
     exercises = EXERCISES,
+    equipmentMap = EQUIPMENT_MAP,
   } = params;
 
   const taskPool = buildTaskPool(recoveryMap, armFinisherManualUnlock, alreadyHitMuscleIds);
 
-  const activeMuscleIds = new Set<string>([
-    ...taskPool.main_ready.map((s) => s.muscle.id),
-    ...(taskPool.arm_finisher_active ? taskPool.arm_finisher_ready.map((s) => s.muscle.id) : []),
-  ]);
+  const activeMuscleIds = new Set<string>(
+    poolMode === 'large'
+      ? taskPool.large_ready.map((s) => s.muscle.id)
+      : poolMode === 'aux_core'
+        ? taskPool.aux_core_ready.map((s) => s.muscle.id)
+        : [
+            ...taskPool.main_ready.map((s) => s.muscle.id),
+            ...(taskPool.arm_finisher_active
+              ? taskPool.arm_finisher_ready.map((s) => s.muscle.id)
+              : []),
+          ]
+  );
 
   const occupiedSet = new Set(temporarilyOccupiedIds);
   const selectedSet = new Set(selectedEquipmentIds);
@@ -214,8 +240,17 @@ export function buildTacticalRecommendations(params: {
     if (occupiedSet.has(ex.equipment_id)) return false;
     if (selectedSet.size > 0 && !selectedSet.has(ex.equipment_id)) return false;
 
-    const isFinisher = isArmFinisherExercise(ex);
-    if (isFinisher && !taskPool.arm_finisher_active) return false;
+    const primaryId = getPrimaryMuscleId(ex);
+    const primaryTier = MUSCLE_MAP[primaryId]?.tier;
+
+    if (poolMode === 'large') {
+      if (primaryTier !== 'large') return false;
+    } else if (poolMode === 'aux_core') {
+      if (primaryTier === 'large') return false;
+    } else {
+      const isFinisher = isArmFinisherExercise(ex);
+      if (isFinisher && !taskPool.arm_finisher_active) return false;
+    }
 
     return true;
   });
@@ -225,7 +260,8 @@ export function buildTacticalRecommendations(params: {
       const primaryId = getPrimaryMuscleId(ex);
       const primaryStatus = recoveryMap[primaryId];
       const primaryRec = primaryStatus?.recovery_pct ?? 100;
-      const deprioritized = prefs[ex.id]?.deprioritized ?? false;
+      const priority = getExercisePriority(prefs[ex.id]);
+      const deprioritized = priority === 'low';
       const isFinisher = isArmFinisherExercise(ex);
 
       let score = 0;
@@ -246,20 +282,19 @@ export function buildTacticalRecommendations(params: {
       }
 
       if (primaryStatus?.is_idle_overdue) {
-        reasonTags.push('閒置急需');
+        reasonTags.push('閒置超時');
       } else if (primaryRec >= 95) {
-        reasonTags.push('滿血優先');
+        reasonTags.push('滿血');
       } else if (primaryRec >= 85) {
         reasonTags.push(`恢復 ${primaryRec}%`);
       }
 
-      if (isFinisher) {
-        reasonTags.push('手臂收尾');
-      }
-
-      if (deprioritized) {
+      if (priority === 'high') {
+        score += 45;
+        reasonTags.push('High');
+      } else if (priority === 'low') {
         score -= 500;
-        reasonTags.push('已降權');
+        reasonTags.push('Low');
       }
 
       return {
@@ -267,6 +302,7 @@ export function buildTacticalRecommendations(params: {
         score: Math.round(score * 10) / 10,
         primary_recovery_pct: primaryRec,
         covered_muscles: coveredMuscles,
+        priority,
         deprioritized,
         is_arm_finisher: isFinisher,
         reason_tags: reasonTags,
@@ -274,13 +310,14 @@ export function buildTacticalRecommendations(params: {
     })
     .filter((rec) => rec.covered_muscles.length > 0 || selectedSet.size > 0)
     .sort((a, b) => {
-      if (a.deprioritized !== b.deprioritized) return a.deprioritized ? 1 : -1;
+      const rank = { high: 2, medium: 1, low: 0 };
+      if (rank[a.priority] !== rank[b.priority]) return rank[b.priority] - rank[a.priority];
       return b.score - a.score;
     });
 
-  // Build top no-adjust in-place supersets from high-scoring non-deprioritized candidates
+  // Build top no-adjust in-place supersets from high-scoring non-low candidates
   const topCandidates = singles
-    .filter((s) => !s.deprioritized && s.covered_muscles.length > 0 && s.primary_recovery_pct >= 80)
+    .filter((s) => s.priority !== 'low' && s.covered_muscles.length > 0 && s.primary_recovery_pct >= 80)
     .slice(0, 36);
 
   const supersets: SupersetRecommendation[] = [];
@@ -293,7 +330,7 @@ export function buildTacticalRecommendations(params: {
       const pairCheck = canPairAsNoAdjustSuperset(a.exercise, b.exercise, prefs);
       if (!pairCheck.compatible) continue;
 
-      const eq = EQUIPMENT_MAP[a.exercise.equipment_id];
+      const eq = equipmentMap[a.exercise.equipment_id];
       if (!eq) continue;
 
       const dedupKey = `${a.exercise.equipment_id}:${[

@@ -64,30 +64,6 @@
     ]
   },
   {
-    "id": "smith_machine",
-    "name": "史密斯機械",
-    "short_name": "史密斯",
-    "category": "自由重量",
-    "uses_plates": true,
-    "default_bar_weight_kg": 15,
-    "adjustable_fields": [
-      {
-        "key": "bench_angle",
-        "label": "椅背角度",
-        "options": ["站姿無椅", "平板 0°", "上斜 30°", "肩推 75°"],
-        "default_value": "上斜 30°",
-        "must_match_for_superset": true
-      },
-      {
-        "key": "safety_stop",
-        "label": "安全插銷",
-        "options": ["低位", "中位", "高位"],
-        "default_value": "中位",
-        "must_match_for_superset": true
-      }
-    ]
-  },
-  {
     "id": "kettlebell",
     "name": "壺鈴／地雷管",
     "short_name": "壺鈴",

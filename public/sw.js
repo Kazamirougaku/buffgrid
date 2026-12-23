@@ -30,8 +30,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Dynamic character manifests/SVGs and navigation: network-first with cache fallback
-  if (request.mode === 'navigate' || url.pathname.includes('/assets/characters/')) {
+  // Dynamic extensible data/assets and navigation: network-first with cache fallback
+  if (
+    request.mode === 'navigate' ||
+    url.pathname.includes('/assets/characters/') ||
+    url.pathname.includes('/data/equipment/')
+  ) {
     event.respondWith(
       fetch(request)
         .then((response) => {

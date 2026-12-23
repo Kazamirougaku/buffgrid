@@ -3,7 +3,7 @@
     "id": "cable_station",
     "name": "雙邊龍門滑輪機",
     "short_name": "滑輪機",
-    "category": "複合滑輪",
+    "category": "滑輪",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -26,7 +26,7 @@
     "id": "lat_pulldown_machine",
     "name": "高位下拉機",
     "short_name": "下拉機",
-    "category": "複合滑輪",
+    "category": "滑輪",
     "uses_plates": false,
     "adjustable_fields": [
       {
@@ -49,7 +49,7 @@
     "id": "seated_cable_row",
     "name": "坐姿低拉划船機",
     "short_name": "坐姿划船",
-    "category": "複合滑輪",
+    "category": "滑輪",
     "uses_plates": false,
     "adjustable_fields": [
       {

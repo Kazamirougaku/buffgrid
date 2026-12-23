@@ -127,6 +127,96 @@ button {
   border-color: var(--accent-primary);
 }
 
+.icon-btn-compact {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  flex-shrink: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.icon-btn-compact:active {
+  transform: scale(0.92);
+}
+
+.icon-btn-compact:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Full-area Toggle Tab for Muscle Task Pool */
+.pool-toggle-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pool-toggle-option {
+  padding: 9px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--text-secondary);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pool-toggle-option.active {
+  background: var(--accent-primary);
+  color: #0b0d10;
+}
+
+/* Equipment Category Rows inside Target Open Equipment */
+.eq-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eq-group-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eq-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  letter-spacing: 0.4px;
+}
+
+/* Priority Badges */
+.priority-high {
+  background: color-mix(in srgb, #22c55e 18%, var(--bg-elevated));
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.5);
+}
+
+.priority-medium {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.priority-low {
+  background: color-mix(in srgb, var(--accent-secondary) 16%, var(--bg-elevated));
+  color: var(--accent-secondary);
+  border-color: color-mix(in srgb, var(--accent-secondary) 48%, transparent);
+}
+
 .main-content {
   flex: 1;
   padding: 14px 14px calc(88px + var(--safe-bottom));

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   Check,
   CheckCircle2,
   CornerDownLeft,
@@ -13,7 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { EQUIPMENT_MAP, EXERCISE_MAP } from '../data/registry';
+import { EXERCISE_MAP } from '../data/registry';
 import { getExerciseHistoricalAvgVolumeKg } from '../engine/dispatch';
 import {
   computeEntryVolumeKg,
@@ -27,18 +28,27 @@ import type {
   ActiveExerciseDraft,
   ActiveWorkoutState,
   EffortRating,
+  EquipmentDefinition,
+  ExerciseDefinition,
+  ExerciseUserPreference,
   ThemeConfig,
   UserSettings,
   WeightUnit,
   WorkoutSession,
 } from '../types/domain';
+import { ExerciseDetailModal } from './ExerciseDetailModal';
 
 interface ActiveWorkoutScreenProps {
   theme: ThemeConfig;
   settings: UserSettings;
+  characterId: string;
+  svgMap: Record<string, string>;
+  equipmentMap: Record<string, EquipmentDefinition>;
+  prefs: Record<string, ExerciseUserPreference>;
   sessions: WorkoutSession[];
   activeWorkout: ActiveWorkoutState;
   onUpdateDraft: (index: 0 | 1, nextDraft: ActiveExerciseDraft) => void;
+  onUpdateExercisePref: (exerciseId: string, patch: Partial<ExerciseUserPreference>) => void;
   onSwitchTab: (index: 0 | 1) => void;
   onResetRestTimer: () => void;
   onSaveDraftAndReturn: () => void;
@@ -56,9 +66,14 @@ function formatDurationMMSS(ms: number): string {
 export function ActiveWorkoutScreen({
   theme,
   settings,
+  characterId,
+  svgMap,
+  equipmentMap,
+  prefs,
   sessions,
   activeWorkout,
   onUpdateDraft,
+  onUpdateExercisePref,
   onSwitchTab,
   onResetRestTimer,
   onSaveDraftAndReturn,
@@ -68,6 +83,7 @@ export function ActiveWorkoutScreen({
   const wakeLock = useWakeLock(true);
   const [now, setNow] = useState(() => Date.now());
   const [showCues, setShowCues] = useState(false);
+  const [bookExercise, setBookExercise] = useState<ExerciseDefinition | null>(null);
   const [showPlateCalc, setShowPlateCalc] = useState(false);
   const [plateTargetInput, setPlateTargetInput] = useState<string>('');
   const [plateBarWeight, setPlateBarWeight] = useState<number>(settings.barbell_weight_kg);
@@ -87,7 +103,7 @@ export function ActiveWorkoutScreen({
   const tabIndex: 0 | 1 = isSuperset ? activeWorkout.active_tab_index : 0;
   const currentDraft = activeWorkout.active_drafts[tabIndex] ?? activeWorkout.active_drafts[0];
   const exercise = currentDraft ? EXERCISE_MAP[currentDraft.exercise_id] : undefined;
-  const equipment = exercise ? EQUIPMENT_MAP[exercise.equipment_id] : undefined;
+  const equipment = exercise ? equipmentMap[exercise.equipment_id] : undefined;
 
   const sessionElapsed = formatDurationMMSS(now - activeWorkout.started_at);
   const isTimerRunning = activeWorkout.rest_timer_started_at !== null;
@@ -299,13 +315,20 @@ export function ActiveWorkoutScreen({
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+            <div style={{ display: 'flex', gap: 6, flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
               <button
                 className={`btn btn-sm ${showCues ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setShowCues((v) => !v)}
                 aria-label="展開動作要點"
               >
                 <Info size={14} /> 要點
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => setBookExercise(exercise)}
+                aria-label="開啟動作庫詳情"
+              >
+                <BookOpen size={14} /> 動作庫
               </button>
               {equipment?.uses_plates && (
                 <button
@@ -319,7 +342,7 @@ export function ActiveWorkoutScreen({
             </div>
           </div>
 
-          {/* Inline Mind-Muscle & 3 Quick Cues Drawer */}
+          {/* Inline Action Summary & Posture Focus Drawer */}
           {showCues && (
             <div
               className="card-elevated"
@@ -330,10 +353,16 @@ export function ActiveWorkoutScreen({
                 gap: 8,
               }}
             >
-              <div style={{ fontSize: 13, fontWeight: 800, color: theme.accent_primary }}>
-                發力意念：{exercise.mind_muscle_cue}
+              <div>
+                <div style={{ fontSize: 12, fontWeight: 800, color: theme.accent_primary, marginBottom: 3 }}>
+                  動作簡述
+                </div>
+                <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1.45 }}>
+                  {exercise.mind_muscle_cue}
+                </div>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div className="muted" style={{ fontWeight: 700 }}>姿勢重點：</div>
                 {exercise.quick_cues.map((cue, i) => (
                   <div key={i} style={{ fontSize: 12, lineHeight: 1.45 }}>
                     <strong>{i + 1}.</strong> {cue}
@@ -583,6 +612,21 @@ export function ActiveWorkoutScreen({
           )}
         </button>
       </footer>
+
+      {/* Exercise Reference Book Pop-out Modal (Beginner-friendly quick lookup) */}
+      {bookExercise && (
+        <ExerciseDetailModal
+          exercise={bookExercise}
+          theme={theme}
+          characterId={characterId}
+          svgMap={svgMap}
+          equipmentMap={equipmentMap}
+          prefs={prefs}
+          onSelectVariant={(next) => setBookExercise(next)}
+          onUpdateExercisePref={onUpdateExercisePref}
+          onClose={() => setBookExercise(null)}
+        />
+      )}
 
       {/* Plate Calculator Pop-out Dialog */}
       {showPlateCalc && (

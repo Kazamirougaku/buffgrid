@@ -11,9 +11,10 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { EQUIPMENT_LIST, THEMES } from '../data/registry';
+import { THEMES } from '../data/registry';
 import type {
   CharacterDefinition,
+  EquipmentDefinition,
   EquipmentStockLevel,
   GymProfile,
   ThemeConfig,
@@ -23,6 +24,7 @@ import type {
 interface SettingsModalProps {
   theme: ThemeConfig;
   characters: CharacterDefinition[];
+  equipmentList: EquipmentDefinition[];
   settings: UserSettings;
   gyms: GymProfile[];
   onClose: () => void;
@@ -46,6 +48,7 @@ const PLATE_OPTIONS = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5];
 export function SettingsModal({
   theme,
   characters,
+  equipmentList,
   settings,
   gyms,
   onClose,
@@ -81,7 +84,7 @@ export function SettingsModal({
       id,
       name: trimmed,
       note: '自訂場地',
-      equipment_stock: Object.fromEntries(EQUIPMENT_LIST.map((eq) => [eq.id, 1])) as Record<
+      equipment_stock: Object.fromEntries(equipmentList.map((eq) => [eq.id, 1])) as Record<
         string,
         EquipmentStockLevel
       >,
@@ -303,8 +306,9 @@ export function SettingsModal({
                 <div className="muted">
                   設為「無 (排除)」的器材將自動不出現於該場地推薦清單中：
                 </div>
-                {EQUIPMENT_LIST.map((eq) => {
-                  const lvl = (editingGym.equipment_stock[eq.id] ?? 0) as EquipmentStockLevel;
+                {equipmentList.map((eq) => {
+                  const lvl = (editingGym.equipment_stock[eq.id] ??
+                    (editingGym.id === 'commercial_full' ? 1 : 0)) as EquipmentStockLevel;
                   return (
                     <div
                       key={eq.id}

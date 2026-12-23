@@ -53,7 +53,7 @@ export interface CharacterDefinition {
   accent_preview: string;
 }
 
-export type EquipmentCategory = '複合滑輪' | '自由重量' | '固定機械' | '徒手支架';
+export type EquipmentCategory = '自由重量' | '固定軌跡' | '滑輪';
 
 export interface EquipmentAdjustableField {
   key: string;
@@ -162,11 +162,15 @@ export interface WorkoutSession {
   muscle_drain_pct: Record<string, number>;
 }
 
+export type ExercisePriority = 'high' | 'medium' | 'low';
+
 export interface ExerciseUserPreference {
   exercise_id: string;
   unit: WeightUnit;
   custom_settings: Record<string, string>;
-  deprioritized: boolean; // 手動標註難度過高/推薦優先度低
+  priority?: ExercisePriority;
+  /** @deprecated Migrated to priority === 'low' */
+  deprioritized?: boolean;
 }
 
 export interface UserSettings {
@@ -240,6 +244,7 @@ export interface SingleRecommendation {
   score: number;
   primary_recovery_pct: number;
   covered_muscles: string[];
+  priority: ExercisePriority;
   deprioritized: boolean;
   is_arm_finisher: boolean;
   reason_tags: string[];

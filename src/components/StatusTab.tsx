@@ -290,24 +290,19 @@ export function StatusTab({
           }}
         >
           <div className="bottom-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="section-header" style={{ marginBottom: 0 }}>
-              <div>
-                <div style={{ fontSize: 17, fontWeight: 900 }}>{activeInspect.title}</div>
-                <div className="muted">
-                  {activeInspect.items.length > 1
-                    ? `視覺合併區，包含 ${activeInspect.items.length} 個獨立計算子肌束`
-                    : activeInspect.items[0].muscle.name_en}
-                </div>
+            <div className="section-header" style={{ marginBottom: 0, alignItems: 'center' }}>
+              <div style={{ fontSize: 18, fontWeight: 900, lineHeight: 1.2 }}>
+                {activeInspect.title}
               </div>
               <button
-                className="icon-btn"
+                className="icon-btn-compact"
                 aria-label="關閉明細"
                 onClick={() => {
                   setSelectedZoneId(null);
                   setSelectedDeepId(null);
                 }}
               >
-                <X size={18} />
+                <X size={14} />
               </button>
             </div>
 
