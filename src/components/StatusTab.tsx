@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, ChevronRight, Clock, Shield, Sparkles, X } from 'lucide-react';
+import { Activity, ChevronRight, Clock, Shield, X } from 'lucide-react';
 import { MUSCLES } from '../data/registry';
 import {
   computeVisualZoneSummaries,
@@ -49,25 +49,6 @@ export function StatusTab({
     [recoveryMap]
   );
 
-  const overdueList = useMemo(
-    () =>
-      Object.values(recoveryMap)
-        .filter((s) => s.is_idle_overdue)
-        .sort((a, b) => b.idle_hours - a.idle_hours),
-    [recoveryMap]
-  );
-
-  const fullReadyLarge = useMemo(
-    () =>
-      Object.values(recoveryMap).filter((s) => s.muscle.tier === 'large' && s.recovery_pct >= 85),
-    [recoveryMap]
-  );
-
-  const fatiguedList = useMemo(
-    () => Object.values(recoveryMap).filter((s) => s.recovery_pct < 85),
-    [recoveryMap]
-  );
-
   const tierMuscles = useMemo(
     () =>
       MUSCLES.filter((m) => m.tier === tierTab)
@@ -91,50 +72,6 @@ export function StatusTab({
 
   return (
     <>
-      {/* Muscle Status Summary */}
-      <section className="card card-accent">
-        <div className="section-header" style={{ marginBottom: 8 }}>
-          <div className="section-title">
-            <Sparkles size={15} color={theme.accent_primary} />
-            肌群恢復摘要
-          </div>
-          <span className="badge badge-accent">
-            大肌群就緒 {fullReadyLarge.length}/9
-          </span>
-        </div>
-
-        {overdueList.length > 0 ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ fontSize: 12, color: theme.muscle_gradient.idle_glow, fontWeight: 700 }}>
-              閒置超時肌群（{overdueList.length}）：
-            </div>
-            <div className="chip-row">
-              {overdueList.slice(0, 6).map((s) => (
-                <button
-                  key={s.muscle.id}
-                  className="chip overdue"
-                  onClick={() => {
-                    if (s.muscle.is_deep) {
-                      setSelectedZoneId(null);
-                      setSelectedDeepId(s.muscle.id);
-                    } else if (s.muscle.svg_zone_id) {
-                      setSelectedDeepId(null);
-                      setSelectedZoneId(s.muscle.svg_zone_id);
-                    }
-                  }}
-                >
-                  {s.muscle.short_name} · 待機 {Math.floor(s.idle_hours / 24)}天
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="muted">
-            恢復中 {fatiguedList.length} 條 · 就緒 {MUSCLES.length - fatiguedList.length} 條（點擊角色肌群可檢視細分束與基準）
-          </div>
-        )}
-      </section>
-
       {/* Interactive Sandwich SVG Character View */}
       <section>
         <CharacterDiagram
@@ -228,6 +165,10 @@ export function StatusTab({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {tierMuscles.map((st) => {
             const col = getRecoveryColor(st.recovery_pct, theme.muscle_gradient);
+            const idleDays = Math.floor(st.idle_hours / 24);
+            const showIdleDaysBadge =
+              st.last_trained_at !== null && st.recovery_pct >= 100 && idleDays >= 3;
+
             return (
               <div
                 key={st.muscle.id}
@@ -253,7 +194,9 @@ export function StatusTab({
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
                     <span>{st.muscle.name_zh}</span>
                     {st.muscle.is_deep && <span className="badge">深層</span>}
-                    {st.is_idle_overdue && <span className="badge badge-accent">閒置超時</span>}
+                    {showIdleDaysBadge && (
+                      <span className="badge badge-accent">閒置{idleDays}天</span>
+                    )}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="muted" style={{ fontSize: 11 }}>

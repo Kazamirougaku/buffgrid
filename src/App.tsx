@@ -40,7 +40,7 @@ import { StatusTab } from './components/StatusTab';
 type MainTab = 'status' | 'dispatch' | 'exercises' | 'history';
 
 export function App() {
-  const { characters, svgMap } = useCharacters();
+  const { characters, svgMap, refreshCharacters } = useCharacters();
   const { equipmentList, equipmentMap } = useEquipment();
   const [state, setState] = useState<AppDataState>(() => createInitialAppState());
   const [hydrated, setHydrated] = useState(false);
@@ -563,6 +563,7 @@ export function App() {
           settings={state.settings}
           gyms={state.gyms}
           onClose={() => setShowSettings(false)}
+          onRefreshCharacters={refreshCharacters}
           onUpdateSettings={updateSettings}
           onUpdateGyms={(nextGyms) => setState((prev) => ({ ...prev, gyms: nextGyms }))}
           onExportJson={handleExportJson}

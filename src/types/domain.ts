@@ -89,7 +89,7 @@ export interface ExerciseMediaSlots {
 
 export interface ExerciseDefinition {
   id: string;
-  body_part: 'chest' | 'back' | 'shoulders' | 'arms' | 'core' | 'glutes_legs' | 'calves';
+  body_part: 'chest' | 'back' | 'shoulders' | 'arms' | 'core' | 'glutes_legs' | 'calves' | 'stretch';
   names: {
     zh: string;
     en: string;

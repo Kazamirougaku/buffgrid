@@ -4,13 +4,13 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * Serves `/assets/characters/*` and `/data/equipment/*` (including an auto-generated
- * `/data/equipment/all.json` aggregated from all JSON files in `/data/equipment/`)
- * live from disk during dev & preview, and emits them into `dist/` during production build
- * so dropping a new character or equipment JSON file works immediately on refresh.
+ * Serves `/assets/characters/*`, `/assets/exercises/*`, and `/data/equipment/all.json`
+ * live from the project root FIRST (unshift before built-in static middleware) during
+ * dev & preview, and emits them into `dist/` during production builds.
  */
 function liveExtensibleAssetsPlugin(): Plugin {
   const charSrcDir = path.resolve(__dirname, 'assets/characters');
+  const exMediaSrcDir = path.resolve(__dirname, 'assets/exercises');
   const eqSrcDir = path.resolve(__dirname, 'data/equipment');
 
   const readAllEquipment = () => {
@@ -29,6 +29,41 @@ function liveExtensibleAssetsPlugin(): Plugin {
     return list;
   };
 
+  const getMime = (filePath: string) => {
+    const ext = path.extname(filePath).toLowerCase();
+    const map: Record<string, string> = {
+      '.json': 'application/json; charset=utf-8',
+      '.svg': 'image/svg+xml; charset=utf-8',
+      '.gif': 'image/gif',
+      '.webp': 'image/webp',
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.mp4': 'video/mp4',
+    };
+    return map[ext] ?? 'application/octet-stream';
+  };
+
+  const serveFileFromDir = (
+    dir: string,
+    prefix: string,
+    cleanUrl: string,
+    res: { setHeader: (k: string, v: string) => void; end: (b: Buffer | string) => void }
+  ): boolean => {
+    const idx = cleanUrl.indexOf(prefix);
+    if (idx === -1) return false;
+    const relFile = decodeURIComponent(cleanUrl.slice(idx + prefix.length));
+    if (!relFile || relFile.includes('..') || relFile.includes('/') || relFile.includes('\\')) {
+      return false;
+    }
+    const fullPath = path.join(dir, relFile);
+    if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) return false;
+    res.setHeader('Content-Type', getMime(fullPath));
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    res.end(fs.readFileSync(fullPath));
+    return true;
+  };
+
   const middleware = (
     req: { url?: string },
     res: { setHeader: (k: string, v: string) => void; end: (b: Buffer | string) => void },
@@ -36,68 +71,44 @@ function liveExtensibleAssetsPlugin(): Plugin {
   ) => {
     const cleanUrl = (req.url || '').split('?')[0];
 
-    // Live aggregated equipment endpoint
     if (cleanUrl.endsWith('/data/equipment/all.json')) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'no-store, max-age=0');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
       res.end(JSON.stringify(readAllEquipment()));
       return;
     }
 
-    // Live character assets
-    const prefix = '/assets/characters/';
-    const idx = cleanUrl.indexOf(prefix);
-    if (idx === -1) return next();
+    if (serveFileFromDir(charSrcDir, '/assets/characters/', cleanUrl, res)) return;
+    if (serveFileFromDir(exMediaSrcDir, '/assets/exercises/', cleanUrl, res)) return;
 
-    const relFile = decodeURIComponent(cleanUrl.slice(idx + prefix.length));
-    if (!relFile || relFile.includes('..') || relFile.includes('/') || relFile.includes('\\')) {
-      return next();
+    next();
+  };
+
+  const copyDirFiles = (src: string, dest: string) => {
+    if (!fs.existsSync(src)) return;
+    fs.mkdirSync(dest, { recursive: true });
+    for (const file of fs.readdirSync(src)) {
+      const srcFile = path.join(src, file);
+      if (fs.statSync(srcFile).isFile()) {
+        fs.copyFileSync(srcFile, path.join(dest, file));
+      }
     }
-
-    const fullPath = path.join(charSrcDir, relFile);
-    if (!fs.existsSync(fullPath)) return next();
-
-    const ext = path.extname(fullPath).toLowerCase();
-    const mime =
-      ext === '.json'
-        ? 'application/json; charset=utf-8'
-        : ext === '.svg'
-          ? 'image/svg+xml; charset=utf-8'
-          : 'application/octet-stream';
-    res.setHeader('Content-Type', mime);
-    res.setHeader('Cache-Control', 'no-store, max-age=0');
-    res.end(fs.readFileSync(fullPath));
   };
 
   return {
     name: 'buffgrid-live-extensible-assets',
     configureServer(server) {
-      server.middlewares.use(middleware);
+      server.middlewares.stack.unshift({ route: '', handle: middleware });
     },
     configurePreviewServer(server) {
-      server.middlewares.use(middleware);
+      server.middlewares.stack.unshift({ route: '', handle: middleware });
     },
     closeBundle() {
-      const charDestDir = path.resolve(__dirname, 'dist/assets/characters');
-      if (fs.existsSync(charSrcDir)) {
-        fs.mkdirSync(charDestDir, { recursive: true });
-        for (const file of fs.readdirSync(charSrcDir)) {
-          const srcFile = path.join(charSrcDir, file);
-          if (fs.statSync(srcFile).isFile()) {
-            fs.copyFileSync(srcFile, path.join(charDestDir, file));
-          }
-        }
-      }
-
+      copyDirFiles(charSrcDir, path.resolve(__dirname, 'dist/assets/characters'));
+      copyDirFiles(exMediaSrcDir, path.resolve(__dirname, 'dist/assets/exercises'));
       const eqDestDir = path.resolve(__dirname, 'dist/data/equipment');
       if (fs.existsSync(eqSrcDir)) {
-        fs.mkdirSync(eqDestDir, { recursive: true });
-        for (const file of fs.readdirSync(eqSrcDir)) {
-          const srcFile = path.join(eqSrcDir, file);
-          if (fs.statSync(srcFile).isFile()) {
-            fs.copyFileSync(srcFile, path.join(eqDestDir, file));
-          }
-        }
+        copyDirFiles(eqSrcDir, eqDestDir);
         fs.writeFileSync(
           path.join(eqDestDir, 'all.json'),
           JSON.stringify(readAllEquipment()),

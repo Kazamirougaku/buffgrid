@@ -96,6 +96,7 @@ export function DispatchTab({
   // Group available gym equipment into 自由重量 / 固定軌跡 / 滑輪 (+ any custom folder categories)
   const groupedEquipment = useMemo(() => {
     const available = equipmentList.filter((eq) => {
+      if (eq.id === 'stretch_props') return false;
       const stock = activeGym.equipment_stock[eq.id];
       // Newly added equipment files in /data/equipment/ default to available in full commercial gym
       if (stock === undefined) return activeGym.id === 'commercial_full';

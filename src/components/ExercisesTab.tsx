@@ -30,6 +30,7 @@ const BODY_PARTS: Array<{ key: 'all' | ExerciseDefinition['body_part']; label: s
   { key: 'glutes_legs', label: '臀腿' },
   { key: 'calves', label: '小腿' },
   { key: 'core', label: '核心' },
+  { key: 'stretch', label: '伸展放鬆' },
 ];
 
 export function ExercisesTab({
@@ -60,11 +61,13 @@ export function ExercisesTab({
 
       if (!q) return true;
       const eqName = equipmentMap[ex.equipment_id]?.name.toLowerCase() ?? '';
+      const propVal = Object.values(ex.default_settings ?? {}).join(' ').toLowerCase();
       return (
         ex.names.zh.toLowerCase().includes(q) ||
         ex.names.en.toLowerCase().includes(q) ||
         ex.names.aliases.some((a) => a.toLowerCase().includes(q)) ||
         eqName.includes(q) ||
+        propVal.includes(q) ||
         ex.movement_pattern_name.toLowerCase().includes(q)
       );
     });
@@ -100,7 +103,7 @@ export function ExercisesTab({
             type="text"
             className="input-field"
             style={{ paddingLeft: 34 }}
-            placeholder="搜尋中文名、英文學名、別名（如 RDL、臉拉、上斜）"
+            placeholder="搜尋動作、英文、道具（如 牧師椅、RDL、滾筒、牆壁）"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -123,12 +126,13 @@ export function ExercisesTab({
 
       <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div className="muted" style={{ paddingLeft: 4 }}>
-          共找到 {filtered.length} 個動作（點擊卡片檢視詳情，點 Priority 可循環切換 High / Medium / Low）
+          共找到 {filtered.length} 個動作（點擊卡片檢視詳情，點擊 High / Medium / Low 可切換順位）
         </div>
         {filtered.map((ex) => {
           const eq = equipmentMap[ex.equipment_id];
           const primary = ex.muscles[0];
           const priority = getExercisePriority(prefs[ex.id]);
+          const isStretch = ex.body_part === 'stretch';
           return (
             <div
               key={ex.id}
@@ -139,7 +143,7 @@ export function ExercisesTab({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 10,
-                opacity: priority === 'low' ? 0.65 : 1,
+                opacity: !isStretch && priority === 'low' ? 0.65 : 1,
               }}
             >
               <div style={{ minWidth: 0, flex: 1 }}>
@@ -151,22 +155,28 @@ export function ExercisesTab({
                   <span className="badge badge-accent">
                     {MUSCLE_MAP[primary?.muscle_id]?.short_name ?? BODY_PART_LABELS[ex.body_part]}
                   </span>
-                  <span className="badge">{eq?.short_name ?? ex.equipment_id}</span>
-                  <button
-                    type="button"
-                    className={`badge priority-${priority}`}
-                    style={{ cursor: 'pointer' }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const next = cycleExercisePriority(priority);
-                      onUpdateExercisePref(ex.id, {
-                        priority: next,
-                        deprioritized: next === 'low',
-                      });
-                    }}
-                  >
-                    <Flag size={10} /> Priority: {PRIORITY_LABELS[priority]}
-                  </button>
+                  <span className="badge">
+                    {isStretch ? (ex.default_settings?.prop ?? '伸展道具') : (eq?.short_name ?? ex.equipment_id)}
+                  </span>
+                  {isStretch ? (
+                    <span className="badge">伸展</span>
+                  ) : (
+                    <button
+                      type="button"
+                      className={`badge priority-${priority}`}
+                      style={{ cursor: 'pointer' }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const next = cycleExercisePriority(priority);
+                        onUpdateExercisePref(ex.id, {
+                          priority: next,
+                          deprioritized: next === 'low',
+                        });
+                      }}
+                    >
+                      <Flag size={10} /> {PRIORITY_LABELS[priority]}
+                    </button>
+                  )}
                 </div>
               </div>
               <ChevronRight size={18} color="var(--text-secondary)" />

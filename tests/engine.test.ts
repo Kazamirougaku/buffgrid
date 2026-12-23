@@ -354,6 +354,11 @@ describe('4. Tactical Dispatch, Zero-Adjust Supersets, Arm Finisher Lock & Progr
       poolMode: 'aux_core',
     });
     expect(auxDispatch.singles.some((s) => s.is_arm_finisher)).toBe(true);
+    const stretchExercises = EXERCISES.filter((e) => e.body_part === 'stretch');
+    expect(stretchExercises.length).toBeGreaterThanOrEqual(12);
+    expect(
+      auxDispatch.singles.every((s) => s.exercise.body_part !== 'stretch')
+    ).toBe(true);
     expect(
       auxDispatch.singles.every((s) => MUSCLE_MAP[getPrimaryMuscleId(s.exercise)]?.tier !== 'large')
     ).toBe(true);

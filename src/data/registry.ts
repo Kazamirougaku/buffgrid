@@ -87,6 +87,7 @@ export const BODY_PART_LABELS: Record<ExerciseDefinition['body_part'], string> =
   glutes_legs: '臀腿',
   calves: '小腿',
   core: '核心與穩定',
+  stretch: '伸展放鬆',
 };
 
 export const DEFAULT_SETTINGS: UserSettings = {

@@ -37,5 +37,21 @@
         "must_match_for_superset": true
       }
     ]
+  },
+  {
+    "id": "stretch_props",
+    "name": "伸展小道具（滾筒／牆壁／按摩球／墊）",
+    "short_name": "伸展道具",
+    "category": "自由重量",
+    "uses_plates": false,
+    "adjustable_fields": [
+      {
+        "key": "prop",
+        "label": "使用道具",
+        "options": ["徒手／瑜珈墊", "泡棉滾筒", "按摩球／網球", "牆壁／門框"],
+        "default_value": "徒手／瑜珈墊",
+        "must_match_for_superset": false
+      }
+    ]
   }
 ]

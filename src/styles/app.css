@@ -217,6 +217,159 @@ button {
   border-color: color-mix(in srgb, var(--accent-secondary) 48%, transparent);
 }
 
+/* Hide browser native number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Theme-styled Left/Right Parameter Stepper */
+.param-stepper {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+}
+
+.param-step-btn {
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.param-step-btn:hover {
+  border-color: var(--accent-primary);
+  background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-surface));
+}
+
+.param-step-btn:active {
+  transform: scale(0.94);
+}
+
+.param-step-input {
+  width: 100%;
+  height: 40px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exercise Motion Animation Stage */
+.motion-stage-box {
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--accent-primary) 9%, var(--bg-surface)),
+    var(--bg-primary) 85%
+  );
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.motion-svg {
+  width: 100%;
+  height: 152px;
+  display: block;
+}
+
+.anim-pivot-curl {
+  animation: motionCurl 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-slide-up {
+  animation: motionSlideUp 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-slide-down {
+  animation: motionSlideDown 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-slide-right {
+  animation: motionSlideRight 2.4s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-pivot-kick {
+  animation: motionKick 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-pivot-arm {
+  animation: motionArmRight 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-pivot-arm-left {
+  animation: motionArmLeft 2.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+.anim-breathe {
+  animation: motionBreathe 3.2s ease-in-out infinite;
+  animation-play-state: var(--play-state, running);
+}
+
+@keyframes motionCurl {
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(-92deg); }
+}
+
+@keyframes motionSlideUp {
+  0%, 100% { transform: translateY(24px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes motionSlideDown {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(26px); }
+}
+
+@keyframes motionSlideRight {
+  0%, 100% { transform: translateX(-16px); }
+  50% { transform: translateX(18px); }
+}
+
+@keyframes motionKick {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-78deg); }
+}
+
+@keyframes motionArmRight {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-42deg); }
+}
+
+@keyframes motionArmLeft {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(42deg); }
+}
+
+@keyframes motionBreathe {
+  0%, 100% { transform: translateX(0px) scale(1); }
+  50% { transform: translateX(5px) scale(1.015); }
+}
+
 .main-content {
   flex: 1;
   padding: 14px 14px calc(88px + var(--safe-bottom));

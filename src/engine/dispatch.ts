@@ -235,6 +235,8 @@ export function buildTacticalRecommendations(params: {
   const selectedSet = new Set(selectedEquipmentIds);
 
   const eligibleExercises = exercises.filter((ex) => {
+    // Stretching / myofascial release items live in the reference book, not heavy lifting dispatch
+    if (ex.body_part === 'stretch') return false;
     const stock = gym.equipment_stock[ex.equipment_id] ?? 0;
     if (stock <= 0) return false;
     if (occupiedSet.has(ex.equipment_id)) return false;

@@ -10,6 +10,7 @@ import type {
   ThemeConfig,
 } from '../types/domain';
 import { CharacterDiagram } from './CharacterDiagram';
+import { ExerciseMotionStage } from './ExerciseMotionStage';
 
 export const PRIORITY_LABELS: Record<ExercisePriority, string> = {
   high: 'High',
@@ -70,35 +71,40 @@ export function ExerciseDetailModal({
           </button>
         </div>
 
-        {/* Tags & Cycling Priority */}
+        {/* Tags & Cycling Priority (no "Priority:" prefix) */}
         <div className="chip-row" style={{ alignItems: 'center' }}>
           <button
             type="button"
             className={`badge priority-${priority}`}
             onClick={handleCyclePriority}
-            aria-label="切換動作優先權"
+            aria-label="切換動作順位"
             style={{ cursor: 'pointer', padding: '4px 10px' }}
           >
-            <Flag size={11} /> Priority: {PRIORITY_LABELS[priority]}
+            <Flag size={11} /> {PRIORITY_LABELS[priority]}
           </button>
           <span className="badge">{equipment?.name ?? exercise.equipment_id}</span>
           <span className="badge">
             {exercise.is_unilateral ? '單邊交替（×2）' : '雙邊動作'}
           </span>
           <span className="badge">
-            {exercise.load_type === 'external'
-              ? '外加負重'
-              : exercise.load_type === 'bodyweight'
-                ? `自重 (${Math.round(exercise.bodyweight_ratio * 100)}%)`
-                : `自重+外掛 (${Math.round(exercise.bodyweight_ratio * 100)}%)`}
+            {exercise.body_part === 'stretch'
+              ? '伸展放鬆'
+              : exercise.load_type === 'external'
+                ? '外加負重'
+                : exercise.load_type === 'bodyweight'
+                  ? `自重 (${Math.round(exercise.bodyweight_ratio * 100)}%)`
+                  : `自重+外掛 (${Math.round(exercise.bodyweight_ratio * 100)}%)`}
           </span>
         </div>
+
+        {/* Dedicated Exercise Animation / Demonstration Stage */}
+        <ExerciseMotionStage exercise={exercise} theme={theme} />
 
         {/* Movement Pattern Equipment Variants Switcher */}
         {variants.length > 1 && onSelectVariant && (
           <div className="card-elevated">
             <div className="muted" style={{ fontSize: 11, fontWeight: 700, marginBottom: 6 }}>
-              同動作模式「{exercise.movement_pattern_name}」器材變體：
+              同動作模式「{exercise.movement_pattern_name}」變體：
             </div>
             <div className="chip-row">
               {variants.map((v) => (
@@ -115,28 +121,18 @@ export function ExerciseDetailModal({
           </div>
         )}
 
-        {/* Media Slot with Automatic Fallback to Mini Muscle Highlight SVG */}
+        {/* Mini Muscle Highlight SVG */}
         <div>
-          {exercise.media.animation || exercise.media.start_image ? (
-            <img
-              src={exercise.media.animation || exercise.media.start_image}
-              alt={exercise.names.zh}
-              style={{ width: '100%', borderRadius: 12 }}
-            />
-          ) : (
-            <div>
-              <div className="muted" style={{ fontSize: 11, marginBottom: 4 }}>
-                主訓練肌群（高亮）與協同輔助肌群解剖示意圖：
-              </div>
-              <CharacterDiagram
-                characterId={characterId}
-                svgMap={svgMap}
-                theme={theme}
-                highlightMuscles={exercise.muscles}
-                compact
-              />
-            </div>
-          )}
+          <div className="muted" style={{ fontSize: 11, marginBottom: 4 }}>
+            主訓練肌群（高亮）與協同輔助肌群解剖示意圖：
+          </div>
+          <CharacterDiagram
+            characterId={characterId}
+            svgMap={svgMap}
+            theme={theme}
+            highlightMuscles={exercise.muscles}
+            compact
+          />
         </div>
 
         {/* Detailed Muscles & Weights */}
@@ -189,7 +185,7 @@ export function ExerciseDetailModal({
             {exercise.breathing}
           </div>
           <div>
-            <strong style={{ color: theme.accent_primary }}>器材體感差異：</strong>
+            <strong style={{ color: theme.accent_primary }}>器材／道具體感差異：</strong>
             {exercise.equipment_nuances}
           </div>
           <div>
@@ -250,16 +246,18 @@ export function ExerciseDetailModal({
           </div>
         )}
 
-        {/* Priority 3-stage cycle button (High -> Medium -> Low -> High) */}
-        <button
-          type="button"
-          className={`btn btn-full priority-${priority}`}
-          style={{ border: '1px solid' }}
-          onClick={handleCyclePriority}
-        >
-          <Flag size={15} />
-          推薦優先度 Priority：{PRIORITY_LABELS[priority]}（點擊切換 High / Medium / Low）
-        </button>
+        {/* Priority 3-stage cycle button */}
+        {exercise.body_part !== 'stretch' && (
+          <button
+            type="button"
+            className={`btn btn-full priority-${priority}`}
+            style={{ border: '1px solid' }}
+            onClick={handleCyclePriority}
+          >
+            <Flag size={15} />
+            推薦順位：{PRIORITY_LABELS[priority]}（點擊切換 High / Medium / Low）
+          </button>
+        )}
       </div>
     </div>
   );
