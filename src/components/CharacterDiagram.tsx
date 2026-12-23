@@ -5,6 +5,7 @@ import type { ExerciseMuscleWeight, ThemeConfig } from '../types/domain';
 
 interface CharacterDiagramProps {
   characterId: string;
+  svgMap?: Record<string, string>;
   theme: ThemeConfig;
   /** Full recovery interactive mode */
   zoneSummaries?: Record<string, VisualZoneSummary>;
@@ -17,6 +18,7 @@ interface CharacterDiagramProps {
 
 export function CharacterDiagram({
   characterId,
+  svgMap,
   theme,
   zoneSummaries,
   selectedZoneId,
@@ -25,7 +27,8 @@ export function CharacterDiagram({
   compact = false,
 }: CharacterDiagramProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const svgMarkup = CHARACTER_SVG_MAP[characterId] ?? CHARACTER_SVG_MAP.lycan ?? '';
+  const resolvedMap = svgMap ?? CHARACTER_SVG_MAP;
+  const svgMarkup = resolvedMap[characterId] ?? resolvedMap.lycan ?? CHARACTER_SVG_MAP.lycan ?? '';
 
   const exerciseZoneWeights = useMemo(() => {
     if (!highlightMuscles) return null;

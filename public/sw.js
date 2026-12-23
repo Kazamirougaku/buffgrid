@@ -1,4 +1,4 @@
-const CACHE_NAME = 'buffgrid-pwa-v1';
+const CACHE_NAME = 'buffgrid-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,16 +30,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with cache fallback for 100% offline launch
-  if (request.mode === 'navigate') {
+  // Dynamic character manifests/SVGs and navigation: network-first with cache fallback
+  if (request.mode === 'navigate' || url.pathname.includes('/assets/characters/')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(request).then((m) => m || caches.match('./index.html')))
     );
     return;
   }

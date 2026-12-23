@@ -10,6 +10,7 @@ import {
 import { buildPrefilledDraft } from './engine/dispatch';
 import { computeAllMuscleRecovery, computeSessionMuscleImpact } from './engine/recovery';
 import { computeEntryVolumeKg } from './engine/units';
+import { useCharacters } from './hooks/useCharacters';
 import {
   createInitialAppState,
   loadAppState,
@@ -38,6 +39,7 @@ import { StatusTab } from './components/StatusTab';
 type MainTab = 'status' | 'dispatch' | 'exercises' | 'history';
 
 export function App() {
+  const { characters, svgMap } = useCharacters();
   const [state, setState] = useState<AppDataState>(() => createInitialAppState());
   const [hydrated, setHydrated] = useState(false);
   const [activeTab, setActiveTab] = useState<MainTab>('status');
@@ -45,7 +47,6 @@ export function App() {
   const [inExecutionScreen, setInExecutionScreen] = useState(false);
   const [exerciseMuscleFilter, setExerciseMuscleFilter] = useState<string | null>(null);
   const [armFinisherManualUnlock, setArmFinisherManualUnlock] = useState(false);
-  const [temporarilyOccupied, setTemporarilyOccupied] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [clockTick, setClockTick] = useState(() => Date.now());
 
@@ -67,7 +68,6 @@ export function App() {
       setState(loaded);
       if (loaded.active_workout) {
         setArmFinisherManualUnlock(loaded.active_workout.arm_finisher_unlocked);
-        setTemporarilyOccupied(loaded.active_workout.temporarily_occupied_equipment);
       }
       setHydrated(true);
     });
@@ -171,7 +171,7 @@ export function App() {
             active_drafts: drafts,
             active_tab_index: 0,
             arm_finisher_unlocked: armFinisherManualUnlock,
-            temporarily_occupied_equipment: temporarilyOccupied,
+            temporarily_occupied_equipment: [],
           }
         : {
             session_id: `session_${nowTs}`,
@@ -181,7 +181,7 @@ export function App() {
             active_drafts: drafts,
             active_tab_index: 0,
             rest_timer_started_at: null,
-            temporarily_occupied_equipment: temporarilyOccupied,
+            temporarily_occupied_equipment: [],
             arm_finisher_unlocked: armFinisherManualUnlock,
           },
     }));
@@ -285,7 +285,7 @@ export function App() {
     setClockTick(nowTs);
     setInExecutionScreen(false);
     setActiveTab('dispatch');
-    notify(`已記錄 ${newEntries.length} 項動作，挑選下一台空台吧！`);
+    notify(`已記錄 ${newEntries.length} 項動作`);
   };
 
   const handleFinishWorkoutSession = () => {
@@ -341,11 +341,10 @@ export function App() {
     });
 
     setClockTick(nowTs);
-    setTemporarilyOccupied([]);
     setArmFinisherManualUnlock(false);
     setInExecutionScreen(false);
     setActiveTab('status');
-    notify(`訓練完成！總有效量 ${Math.round(totalVol)} kg，已更新肌群恢復度`);
+    notify(`訓練完成，有效量 ${Math.round(totalVol)} kg，已更新恢復度`);
   };
 
   const handleExportJson = () => {
@@ -390,7 +389,6 @@ export function App() {
   const handleResetAllData = () => {
     if (!window.confirm('確定要清除所有本機訓練紀錄並重置為初始設定嗎？')) return;
     setState(createInitialAppState());
-    setTemporarilyOccupied([]);
     setArmFinisherManualUnlock(false);
     setClockTick(Date.now());
     setShowSettings(false);
@@ -429,9 +427,9 @@ export function App() {
         {activeTab === 'status' && (
           <StatusTab
             characterId={state.settings.character_id}
+            svgMap={svgMap}
             theme={theme}
             recoveryMap={recoveryMap}
-            onGoToDispatch={() => setActiveTab('dispatch')}
             onBrowseMuscleExercises={(muscleId) => {
               setExerciseMuscleFilter(muscleId);
               setActiveTab('exercises');
@@ -450,12 +448,6 @@ export function App() {
             activeWorkout={state.active_workout}
             armFinisherManualUnlock={armFinisherManualUnlock}
             onToggleArmFinisherUnlock={() => setArmFinisherManualUnlock((v) => !v)}
-            temporarilyOccupied={temporarilyOccupied}
-            onToggleOccupiedEquipment={(eqId) =>
-              setTemporarilyOccupied((prev) =>
-                prev.includes(eqId) ? prev.filter((id) => id !== eqId) : [...prev, eqId]
-              )
-            }
             onStartSingleExercise={handleStartSingle}
             onStartSuperset={handleStartSuperset}
             onResumeActiveDraft={() => setInExecutionScreen(true)}
@@ -467,6 +459,7 @@ export function App() {
           <ExercisesTab
             theme={theme}
             characterId={state.settings.character_id}
+            svgMap={svgMap}
             prefs={state.exercise_prefs}
             initialMuscleFilter={exerciseMuscleFilter}
             onClearMuscleFilter={() => setExerciseMuscleFilter(null)}
@@ -531,6 +524,7 @@ export function App() {
         <ActiveWorkoutScreen
           theme={theme}
           settings={state.settings}
+          sessions={state.sessions}
           activeWorkout={state.active_workout}
           onUpdateDraft={handleUpdateDraft}
           onSwitchTab={(idx) =>
@@ -563,6 +557,7 @@ export function App() {
       {showSettings && (
         <SettingsModal
           theme={theme}
+          characters={characters}
           settings={state.settings}
           gyms={state.gyms}
           onClose={() => setShowSettings(false)}

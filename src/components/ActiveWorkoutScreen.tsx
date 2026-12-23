@@ -3,16 +3,18 @@ import {
   ArrowLeft,
   Check,
   CheckCircle2,
+  CornerDownLeft,
   Dumbbell,
   Info,
   Lightbulb,
   Minus,
+  Play,
   Plus,
-  RotateCcw,
   Trash2,
   X,
 } from 'lucide-react';
 import { EQUIPMENT_MAP, EXERCISE_MAP } from '../data/registry';
+import { getExerciseHistoricalAvgVolumeKg } from '../engine/dispatch';
 import {
   computeEntryVolumeKg,
   computePlatesPerSide,
@@ -28,11 +30,13 @@ import type {
   ThemeConfig,
   UserSettings,
   WeightUnit,
+  WorkoutSession,
 } from '../types/domain';
 
 interface ActiveWorkoutScreenProps {
   theme: ThemeConfig;
   settings: UserSettings;
+  sessions: WorkoutSession[];
   activeWorkout: ActiveWorkoutState;
   onUpdateDraft: (index: 0 | 1, nextDraft: ActiveExerciseDraft) => void;
   onSwitchTab: (index: 0 | 1) => void;
@@ -52,6 +56,7 @@ function formatDurationMMSS(ms: number): string {
 export function ActiveWorkoutScreen({
   theme,
   settings,
+  sessions,
   activeWorkout,
   onUpdateDraft,
   onSwitchTab,
@@ -85,10 +90,10 @@ export function ActiveWorkoutScreen({
   const equipment = exercise ? EQUIPMENT_MAP[exercise.equipment_id] : undefined;
 
   const sessionElapsed = formatDurationMMSS(now - activeWorkout.started_at);
-  const restElapsed =
-    activeWorkout.rest_timer_started_at !== null
-      ? formatDurationMMSS(now - activeWorkout.rest_timer_started_at)
-      : '00:00';
+  const isTimerRunning = activeWorkout.rest_timer_started_at !== null;
+  const restElapsed = isTimerRunning
+    ? formatDurationMMSS(now - activeWorkout.rest_timer_started_at!)
+    : '00:00';
 
   const currentVolumeKg = useMemo(() => {
     if (!currentDraft || !exercise) return 0;
@@ -99,6 +104,16 @@ export function ActiveWorkoutScreen({
       settings.bodyweight_kg
     );
   }, [currentDraft, exercise, settings.bodyweight_kg]);
+
+  const historicalAvg = useMemo(() => {
+    if (!exercise) return null;
+    return getExerciseHistoricalAvgVolumeKg(exercise.id, sessions);
+  }, [exercise, sessions]);
+
+  const volumeDeltaKg = useMemo(() => {
+    if (!historicalAvg) return null;
+    return Math.round((currentVolumeKg - historicalAvg.avgKg) * 10) / 10;
+  }, [currentVolumeKg, historicalAvg]);
 
   const plateBreakdown = useMemo(() => {
     const num = parseFloat(plateTargetInput);
@@ -190,9 +205,9 @@ export function ActiveWorkoutScreen({
         <button
           className="btn btn-secondary btn-sm"
           onClick={onBackToDispatch}
-          aria-label="返回空台選單"
+          aria-label="返回機台選單"
         >
-          <ArrowLeft size={15} /> 空台選單
+          <ArrowLeft size={15} /> 機台選單
         </button>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -278,7 +293,7 @@ export function ActiveWorkoutScreen({
             <div>
               <div style={{ fontWeight: 900, fontSize: 16 }}>{exercise.names.zh}</div>
               <div className="muted" style={{ marginTop: 2 }}>
-                {equipment?.name} · {exercise.is_unilateral ? '單邊交替（訓練量 ×2）' : '雙邊同步'}
+                {equipment?.name} · {exercise.is_unilateral ? '單邊交替（×2）' : '雙邊同步'}
                 {exercise.load_type !== 'external' &&
                   ` · 含自重 ${Math.round(exercise.bodyweight_ratio * 100)}%`}
               </div>
@@ -304,7 +319,7 @@ export function ActiveWorkoutScreen({
             </div>
           </div>
 
-          {/* Inline Mind-Muscle & 3 Quick Cues Drawer (No page leave) */}
+          {/* Inline Mind-Muscle & 3 Quick Cues Drawer */}
           {showCues && (
             <div
               className="card-elevated"
@@ -316,7 +331,7 @@ export function ActiveWorkoutScreen({
               }}
             >
               <div style={{ fontSize: 13, fontWeight: 800, color: theme.accent_primary }}>
-                💡 發力意念：{exercise.mind_muscle_cue}
+                發力意念：{exercise.mind_muscle_cue}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {exercise.quick_cues.map((cue, i) => (
@@ -357,20 +372,40 @@ export function ActiveWorkoutScreen({
 
         {/* Sets Table */}
         <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               <div className="section-title">組數與負重紀錄</div>
               <div className="muted">
                 有效總訓練量：<strong style={{ color: theme.accent_primary }}>{currentVolumeKg} kg</strong>
-                （底層自動正規化）
+              </div>
+              <div className="muted" style={{ fontSize: 11 }}>
+                {historicalAvg && volumeDeltaKg !== null ? (
+                  <>
+                    日誌均值 {historicalAvg.avgKg} kg（{historicalAvg.count} 次）· 差異{' '}
+                    <strong
+                      style={{
+                        color:
+                          volumeDeltaKg > 0
+                            ? '#4ade80'
+                            : volumeDeltaKg < 0
+                              ? theme.accent_secondary
+                              : 'var(--text-primary)',
+                      }}
+                    >
+                      {volumeDeltaKg > 0 ? `+${volumeDeltaKg}` : `${volumeDeltaKg}`} kg
+                    </strong>
+                  </>
+                ) : (
+                  '日誌均值：尚無歷史紀錄'
+                )}
               </div>
             </div>
             <button
-              className="btn btn-secondary btn-sm"
+              className="btn btn-secondary btn-sm unit-toggle-btn"
               onClick={toggleUnit}
               aria-label="切換公斤與磅單位"
             >
-              單位：{currentDraft.unit.toUpperCase()} ⇄
+              {currentDraft.unit.toUpperCase()} ⇄
             </button>
           </div>
 
@@ -489,9 +524,9 @@ export function ActiveWorkoutScreen({
           </div>
         </section>
 
-        {/* Binary Effort Rating (Progressive Overload Driver) */}
+        {/* Binary Effort Rating */}
         <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="section-title">本動作體感餘力（決定下次漸進建議）</div>
+          <div className="section-title">體感餘力（決定下次漸進建議）</div>
           <div className="effort-grid">
             <button
               className={`effort-btn ${currentDraft.effort === 'just_right' ? 'active' : ''}`}
@@ -499,7 +534,7 @@ export function ActiveWorkoutScreen({
             >
               <span>👌 剛好</span>
               <span className="muted" style={{ fontSize: 11, fontWeight: 500 }}>
-                下次維持同重鞏固
+                下次維持同重
               </span>
             </button>
             <button
@@ -508,7 +543,7 @@ export function ActiveWorkoutScreen({
             >
               <span>💪 有餘力</span>
               <span className="muted" style={{ fontSize: 11, fontWeight: 500 }}>
-                下次自動微升重量
+                下次微升重量
               </span>
             </button>
           </div>
@@ -520,23 +555,32 @@ export function ActiveWorkoutScreen({
             style={{ opacity: hasAnyCompletedWorking ? 1 : 0.55 }}
           >
             <CheckCircle2 size={17} />
-            {isSuperset ? '記錄此組超級組並選下一台空機' : '記錄此動作並返回空台選單'}
+            {isSuperset ? '記錄此組超級組並返回機台選單' : '記錄此動作並返回機台選單'}
           </button>
         </section>
       </div>
 
-      {/* Minimalist Persistent Count-Up Rest Stopwatch (Timestamp-based) */}
+      {/* Minimalist Persistent Count-Up Rest Stopwatch (Symbol-only action button) */}
       <footer className="rest-timer-bar">
         <div>
           <div className="muted" style={{ fontSize: 11, fontWeight: 700 }}>
-            組間休息正數計時
+            組間計時
           </div>
           <div className="timer-readout" data-testid="rest-timer-readout">
             {restElapsed}
           </div>
         </div>
-        <button className="btn btn-primary" onClick={onResetRestTimer}>
-          <RotateCcw size={16} /> 歸零 / 開始計數
+        <button
+          className="btn btn-primary timer-icon-btn"
+          onClick={onResetRestTimer}
+          aria-label={isTimerRunning ? '歸零重計' : '開始計數'}
+          title={isTimerRunning ? '歸零重計' : '開始計數'}
+        >
+          {isTimerRunning ? (
+            <CornerDownLeft size={20} strokeWidth={2.5} />
+          ) : (
+            <Play size={20} fill="currentColor" strokeWidth={2} />
+          )}
         </button>
       </footer>
 

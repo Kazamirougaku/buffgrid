@@ -11,9 +11,9 @@ import { CharacterDiagram } from './CharacterDiagram';
 
 interface StatusTabProps {
   characterId: string;
+  svgMap: Record<string, string>;
   theme: ThemeConfig;
   recoveryMap: Record<string, MuscleRecoveryStatus>;
-  onGoToDispatch: () => void;
   onBrowseMuscleExercises: (muscleId: string) => void;
 }
 
@@ -33,9 +33,9 @@ function formatHours(hours: number): string {
 
 export function StatusTab({
   characterId,
+  svgMap,
   theme,
   recoveryMap,
-  onGoToDispatch,
   onBrowseMuscleExercises,
 }: StatusTabProps) {
   const [tierTab, setTierTab] = useState<MuscleTier>('large');
@@ -57,14 +57,9 @@ export function StatusTab({
     [recoveryMap]
   );
 
-  const fullReadyNonArm = useMemo(
+  const fullReadyLarge = useMemo(
     () =>
-      Object.values(recoveryMap)
-        .filter((s) => s.recovery_pct >= 85 && !s.muscle.is_arm_finisher)
-        .sort((a, b) => {
-          if (a.is_idle_overdue !== b.is_idle_overdue) return a.is_idle_overdue ? -1 : 1;
-          return b.recovery_pct - a.recovery_pct;
-        }),
+      Object.values(recoveryMap).filter((s) => s.muscle.tier === 'large' && s.recovery_pct >= 85),
     [recoveryMap]
   );
 
@@ -96,22 +91,22 @@ export function StatusTab({
 
   return (
     <>
-      {/* Top Priority Summary Banner */}
+      {/* Muscle Status Summary */}
       <section className="card card-accent">
         <div className="section-header" style={{ marginBottom: 8 }}>
           <div className="section-title">
-            <Sparkles size={16} color={theme.accent_primary} />
-            今日肌群戰備摘要
+            <Sparkles size={15} color={theme.accent_primary} />
+            肌群恢復摘要
           </div>
-          <button className="btn btn-primary btn-sm" onClick={onGoToDispatch}>
-            空台快選 <ChevronRight size={14} />
-          </button>
+          <span className="badge badge-accent">
+            大肌群就緒 {fullReadyLarge.length}/9
+          </span>
         </div>
 
         {overdueList.length > 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ fontSize: 12, color: theme.muscle_gradient.idle_glow, fontWeight: 700 }}>
-              ✨ 閒置過久急需開練（{overdueList.length} 條肌群滿血待機超時）：
+              閒置超時肌群（{overdueList.length}）：
             </div>
             <div className="chip-row">
               {overdueList.slice(0, 6).map((s) => (
@@ -134,20 +129,8 @@ export function StatusTab({
             </div>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div className="muted">
-              滿血可戰主力肌群 <strong style={{ color: 'var(--text-primary)' }}>{fullReadyNonArm.length}</strong> 項
-              {fatiguedList.length > 0
-                ? ` · 恢復冷卻中 ${fatiguedList.length} 項`
-                : ' · 全身滿血待命中！點擊角色任一肌群檢視解剖明細'}
-            </div>
-            <div className="chip-row">
-              {fullReadyNonArm.slice(0, 5).map((s) => (
-                <span key={s.muscle.id} className="badge badge-accent">
-                  {s.muscle.short_name} {s.recovery_pct}%
-                </span>
-              ))}
-            </div>
+          <div className="muted">
+            恢復中 {fatiguedList.length} 條 · 就緒 {MUSCLES.length - fatiguedList.length} 條（點擊角色肌群可檢視細分束與基準）
           </div>
         )}
       </section>
@@ -156,6 +139,7 @@ export function StatusTab({
       <section>
         <CharacterDiagram
           characterId={characterId}
+          svgMap={svgMap}
           theme={theme}
           zoneSummaries={zoneSummaries}
           selectedZoneId={selectedZoneId}
@@ -173,7 +157,7 @@ export function StatusTab({
             padding: '0 4px',
           }}
         >
-          <span className="muted">點擊角色肌群檢視細分束％與基準</span>
+          <span className="muted">點擊肌群檢視細分束與基準</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11 }}>
             <span style={{ color: theme.muscle_gradient.fatigued_0 }}>0% 疲勞</span>
             <span
@@ -190,14 +174,14 @@ export function StatusTab({
         </div>
       </section>
 
-      {/* Deep & Core Stability Capsules */}
-      <section className="card" style={{ padding: '12px 12px 10px' }}>
+      {/* Deep & Core Stability Capsules (wrapped cleanly within container) */}
+      <section className="card" style={{ padding: '12px' }}>
         <div className="section-header" style={{ marginBottom: 8 }}>
           <div className="section-title">
             <Shield size={15} color={theme.accent_primary} />
             深層與核心穩定狀態
           </div>
-          <span className="muted">5 條關鍵深層肌</span>
+          <span className="muted">5 條深層肌</span>
         </div>
         <div className="deep-capsule-grid">
           {deepMuscles.map((st) => {
@@ -225,7 +209,7 @@ export function StatusTab({
         <div className="section-header">
           <div className="section-title">
             <Activity size={15} color={theme.accent_primary} />
-            分級恢復進度清單（共 {MUSCLES.length} 條）
+            分級恢復進度（共 {MUSCLES.length} 條）
           </div>
         </div>
 
@@ -269,7 +253,7 @@ export function StatusTab({
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
                     <span>{st.muscle.name_zh}</span>
                     {st.muscle.is_deep && <span className="badge">深層</span>}
-                    {st.is_idle_overdue && <span className="badge badge-accent">閒置過久</span>}
+                    {st.is_idle_overdue && <span className="badge badge-accent">閒置超時</span>}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span className="muted" style={{ fontSize: 11 }}>
@@ -311,7 +295,7 @@ export function StatusTab({
                 <div style={{ fontSize: 17, fontWeight: 900 }}>{activeInspect.title}</div>
                 <div className="muted">
                   {activeInspect.items.length > 1
-                    ? `視覺合併區塊，含 ${activeInspect.items.length} 個獨立計算子肌束`
+                    ? `視覺合併區，包含 ${activeInspect.items.length} 個獨立計算子肌束`
                     : activeInspect.items[0].muscle.name_en}
                 </div>
               </div>
@@ -376,7 +360,7 @@ export function StatusTab({
                       onBrowseMuscleExercises(st.muscle.id);
                     }}
                   >
-                    檢視「{st.muscle.short_name}」相關參考書動作 <ChevronRight size={14} />
+                    檢視「{st.muscle.short_name}」相關動作 <ChevronRight size={14} />
                   </button>
                 </div>
               );

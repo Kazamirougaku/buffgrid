@@ -382,31 +382,57 @@ button {
   }
 }
 
-/* Deep Muscle Capsule Strip */
+/* Deep Muscle Capsule Strip — wraps neatly inside container width */
 .deep-capsule-grid {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 4px 2px;
-  scrollbar-width: none;
-}
-
-.deep-capsule-grid::-webkit-scrollbar {
-  display: none;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 0;
 }
 
 .deep-capsule {
-  flex: 0 0 auto;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 11px;
+  gap: 6px;
+  padding: 6px 10px;
   border-radius: 999px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   font-size: 12px;
   font-weight: 700;
   transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+/* Clickable full-row exercise / superset bar */
+.clickable-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.clickable-card:hover {
+  border-color: var(--accent-primary);
+}
+
+.clickable-card:active {
+  transform: scale(0.985);
+}
+
+/* Fixed-width controls so toggling never shifts layout */
+.unit-toggle-btn {
+  width: 88px;
+  flex-shrink: 0;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-icon-btn {
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 12px;
 }
 
 .deep-capsule:active {

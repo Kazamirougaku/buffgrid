@@ -16,10 +16,37 @@ import { convertWeightBetweenUnits, fromKg, roundHalf } from './units';
 
 export interface TaskPoolSummary {
   main_ready: MuscleRecoveryStatus[];
+  large_ready: MuscleRecoveryStatus[];
+  aux_core_ready: MuscleRecoveryStatus[];
   arm_finisher_ready: MuscleRecoveryStatus[];
   arm_finisher_auto_unlocked: boolean;
   arm_finisher_active: boolean;
   remaining_synergist_muscles: MuscleRecoveryStatus[];
+}
+
+const COMPOUND_PATTERNS = new Set([
+  'horizontal_press',
+  'incline_press',
+  'dip',
+  'vertical_pull',
+  'horizontal_row',
+  'upper_back_row',
+  'hip_hinge',
+  'vertical_press',
+  'upright_row',
+  'close_grip_press',
+  'squat',
+  'leg_press',
+  'single_leg_squat',
+  'hip_thrust',
+  'anti_extension',
+  'hip_pelvic_curl',
+  'anti_lateral_flexion',
+]);
+
+export function isCompoundExercise(exercise: ExerciseDefinition): boolean {
+  if (COMPOUND_PATTERNS.has(exercise.movement_pattern)) return true;
+  return exercise.muscles.filter((m) => m.weight >= 0.45).length >= 3;
 }
 
 /**
@@ -42,6 +69,8 @@ export function buildTaskPool(
     });
 
   const main_ready = allReady.filter((s) => !s.muscle.is_arm_finisher);
+  const large_ready = allReady.filter((s) => s.muscle.tier === 'large');
+  const aux_core_ready = allReady.filter((s) => s.muscle.tier !== 'large');
   const arm_finisher_ready = allReady.filter((s) => s.muscle.is_arm_finisher);
   const remaining_synergist_muscles = main_ready.filter((s) => s.muscle.requires_arm_synergist);
 
@@ -50,6 +79,8 @@ export function buildTaskPool(
 
   return {
     main_ready,
+    large_ready,
+    aux_core_ready,
     arm_finisher_ready,
     arm_finisher_auto_unlocked,
     arm_finisher_active,
@@ -141,6 +172,8 @@ export function canPairAsNoAdjustSuperset(
 export interface TacticalDispatchOutput {
   task_pool: TaskPoolSummary;
   supersets: SupersetRecommendation[];
+  compounds: SingleRecommendation[];
+  isolations: SingleRecommendation[];
   singles: SingleRecommendation[];
 }
 
@@ -290,10 +323,33 @@ export function buildTacticalRecommendations(params: {
 
   supersets.sort((a, b) => b.score - a.score);
 
+  const compounds = singles.filter((rec) => isCompoundExercise(rec.exercise));
+  const isolations = singles.filter((rec) => !isCompoundExercise(rec.exercise));
+
   return {
     task_pool: taskPool,
     supersets: supersets.slice(0, 8),
+    compounds,
+    isolations,
     singles,
+  };
+}
+
+/**
+ * Computes the historical average effective volume (kg) for an exercise from logged sessions.
+ */
+export function getExerciseHistoricalAvgVolumeKg(
+  exerciseId: string,
+  sessions: WorkoutSession[]
+): { avgKg: number; count: number } | null {
+  const history = getExerciseHistory(exerciseId, sessions).filter(
+    (h) => h.entry.total_volume_kg > 0
+  );
+  if (history.length === 0) return null;
+  const sum = history.reduce((acc, h) => acc + h.entry.total_volume_kg, 0);
+  return {
+    avgKg: Math.round((sum / history.length) * 10) / 10,
+    count: history.length,
   };
 }
 

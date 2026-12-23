@@ -11,8 +11,9 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { CHARACTERS, EQUIPMENT_LIST, THEMES } from '../data/registry';
+import { EQUIPMENT_LIST, THEMES } from '../data/registry';
 import type {
+  CharacterDefinition,
   EquipmentStockLevel,
   GymProfile,
   ThemeConfig,
@@ -21,6 +22,7 @@ import type {
 
 interface SettingsModalProps {
   theme: ThemeConfig;
+  characters: CharacterDefinition[];
   settings: UserSettings;
   gyms: GymProfile[];
   onClose: () => void;
@@ -43,6 +45,7 @@ const PLATE_OPTIONS = [25, 20, 15, 10, 5, 2.5, 1.25, 0.5];
 
 export function SettingsModal({
   theme,
+  characters,
   settings,
   gyms,
   onClose,
@@ -166,7 +169,7 @@ export function SettingsModal({
                 角色皮膚庫（即時切換）
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-                {CHARACTERS.map((char) => {
+                {characters.map((char) => {
                   const active = settings.character_id === char.id;
                   return (
                     <button

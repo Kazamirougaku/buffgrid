@@ -15,7 +15,10 @@ import {
   buildPrefilledDraft,
   buildTacticalRecommendations,
   canPairAsNoAdjustSuperset,
+  getExerciseHistoricalAvgVolumeKg,
+  isCompoundExercise,
 } from '../src/engine/dispatch';
+import { MUSCLE_UI_GROUPS } from '../src/data/muscleGroups';
 import {
   computeAllMuscleRecovery,
   computeMuscleBaseline,
@@ -51,9 +54,17 @@ describe('1. Data-Driven Architecture & Schema Integrity', () => {
     expect(uniqueZones.size).toBe(27); // 30 surface minus 3 merged pairs (quads, biceps, triceps)
   });
 
-  it('provides 4 racing themes and 3 sandwich-structured SVG characters covering all 27 zones', () => {
+  it('provides 4 racing themes and 3 core sandwich-structured SVG characters covering all 27 zones', () => {
     expect(THEMES.length).toBe(4);
-    expect(CHARACTERS.map((c) => c.id)).toEqual(['lycan', 'bear', 'human_male']);
+    const charIds = CHARACTERS.map((c) => c.id);
+    expect(charIds).toContain('lycan');
+    expect(charIds).toContain('bear');
+    expect(charIds).toContain('human_male');
+
+    // Verify all 35 muscles are partitioned into the 5 UI categories without gaps/duplicates
+    const groupedIds = MUSCLE_UI_GROUPS.flatMap((g) => g.muscleIds);
+    expect(groupedIds.length).toBe(35);
+    expect(new Set(groupedIds).size).toBe(35);
 
     const requiredZones = Array.from(
       new Set(MUSCLES.filter((m) => !m.is_deep && m.svg_zone_id).map((m) => m.svg_zone_id!))
@@ -364,6 +375,12 @@ describe('4. Tactical Dispatch, Zero-Adjust Supersets, Arm Finisher Lock & Progr
     };
     const guarded = buildPrefilledDraft('barbell_flat_bench_press', [s1, s2Drop], {});
     expect(guarded.sets[1].weight).toBe(60);
+
+    // Compound vs Isolation split & historical average volume
+    expect(isCompoundExercise(EXERCISE_MAP['barbell_flat_bench_press'])).toBe(true);
+    expect(isCompoundExercise(EXERCISE_MAP['pec_deck_fly'])).toBe(false);
+    const avgInfo = getExerciseHistoricalAvgVolumeKg('barbell_flat_bench_press', [s1, s2Drop]);
+    expect(avgInfo).toEqual({ avgKg: 1500, count: 2 });
   });
 });
 

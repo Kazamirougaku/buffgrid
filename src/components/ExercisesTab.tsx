@@ -24,6 +24,7 @@ import { CharacterDiagram } from './CharacterDiagram';
 interface ExercisesTabProps {
   theme: ThemeConfig;
   characterId: string;
+  svgMap: Record<string, string>;
   prefs: Record<string, ExerciseUserPreference>;
   initialMuscleFilter: string | null;
   onClearMuscleFilter: () => void;
@@ -45,6 +46,7 @@ const BODY_PARTS: Array<{ key: 'all' | ExerciseDefinition['body_part']; label: s
 export function ExercisesTab({
   theme,
   characterId,
+  svgMap,
   prefs,
   initialMuscleFilter,
   onClearMuscleFilter,
@@ -243,6 +245,7 @@ export function ExercisesTab({
                   </div>
                   <CharacterDiagram
                     characterId={characterId}
+                    svgMap={svgMap}
                     theme={theme}
                     highlightMuscles={selectedExercise.muscles}
                     compact
