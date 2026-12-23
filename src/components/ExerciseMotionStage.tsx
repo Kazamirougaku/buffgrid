@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Film, Pause, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Film, Play } from 'lucide-react';
 import type { ExerciseDefinition, ThemeConfig } from '../types/domain';
 
 interface ExerciseMotionStageProps {
@@ -98,10 +98,14 @@ export function ExerciseMotionStage({ exercise, theme }: ExerciseMotionStageProp
   const [customMediaUrl, setCustomMediaUrl] = useState<string | null>(
     exercise.media.animation || exercise.media.start_image || null
   );
+  const [frozenFrameUrl, setFrozenFrameUrl] = useState<string | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   // Auto-probe drop-in animation files in /assets/exercises/<id>.(gif|webp)
   useEffect(() => {
     let active = true;
+    setPlaying(true);
+    setFrozenFrameUrl(null);
     const explicit = exercise.media.animation || exercise.media.start_image || null;
     if (explicit) {
       setCustomMediaUrl(explicit);
@@ -133,6 +137,31 @@ export function ExerciseMotionStage({ exercise, theme }: ExerciseMotionStageProp
       active = false;
     };
   }, [exercise.id, exercise.media.animation, exercise.media.start_image]);
+
+  const handleTogglePlay = () => {
+    setPlaying((prev) => {
+      const next = !prev;
+      if (!next && customMediaUrl && imgRef.current) {
+        // Freeze GIF onto a static canvas snapshot when pausing
+        try {
+          const img = imgRef.current;
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth || 320;
+          canvas.height = img.naturalHeight || 240;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            setFrozenFrameUrl(canvas.toDataURL('image/png'));
+          }
+        } catch {
+          setFrozenFrameUrl(null);
+        }
+      } else if (next) {
+        setFrozenFrameUrl(null);
+      }
+      return next;
+    });
+  };
 
   const archetype = resolveArchetype(exercise);
   const accent = theme.accent_primary;
@@ -396,36 +425,40 @@ export function ExerciseMotionStage({ exercise, theme }: ExerciseMotionStageProp
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 800 }}>
           <Film size={14} color={theme.accent_primary} />
           動作示範動畫
-          <span className="badge" style={{ fontSize: 10 }}>
-            {customMediaUrl ? '實拍動圖' : ARCHETYPE_BADGE[archetype]}
-          </span>
         </div>
-        {!customMediaUrl && (
-          <button
-            type="button"
-            className="icon-btn-compact"
-            aria-label={playing ? '暫停示範動畫' : '播放示範動畫'}
-            onClick={() => setPlaying((p) => !p)}
-          >
-            {playing ? <Pause size={12} /> : <Play size={12} fill="currentColor" />}
-          </button>
-        )}
+        <span className="badge" style={{ fontSize: 10 }}>
+          {customMediaUrl ? '實拍動圖' : ARCHETYPE_BADGE[archetype]}
+        </span>
       </div>
 
-      <div className="motion-stage-box">
+      <button
+        type="button"
+        className="motion-stage-box"
+        onClick={handleTogglePlay}
+        aria-label={playing ? '點擊暫停示範動畫' : '點擊播放示範動畫'}
+      >
         {customMediaUrl ? (
           <img
-            src={customMediaUrl}
+            ref={imgRef}
+            src={!playing && frozenFrameUrl ? frozenFrameUrl : customMediaUrl}
             alt={exercise.names.zh}
-            style={{ width: '100%', maxHeight: 200, objectFit: 'contain', borderRadius: 10, display: 'block' }}
+            className="motion-media-img"
           />
         ) : (
           renderMotionSvg()
         )}
-      </div>
 
-      <div className="muted" style={{ fontSize: 10, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-        <span>可將實拍動圖放至 <code>assets/exercises/{exercise.id}.gif</code> 自動替換</span>
+        {!playing && (
+          <div className="motion-paused-overlay">
+            <span className="motion-paused-pill">
+              <Play size={16} fill="currentColor" /> 已暫停
+            </span>
+          </div>
+        )}
+      </button>
+
+      <div className="muted" style={{ fontSize: 10, textAlign: 'right' }}>
+        <code>assets/exercises/{exercise.id}.gif</code>
       </div>
     </div>
   );

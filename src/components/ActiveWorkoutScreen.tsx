@@ -4,13 +4,13 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
-  CornerDownLeft,
   Dumbbell,
   Info,
   Lightbulb,
   Minus,
   Play,
   Plus,
+  RotateCcw,
   Trash2,
   X,
 } from 'lucide-react';
@@ -589,15 +589,10 @@ export function ActiveWorkoutScreen({
         </section>
       </div>
 
-      {/* Minimalist Persistent Count-Up Rest Stopwatch (Symbol-only action button) */}
+      {/* Minimalist Persistent Count-Up Rest Stopwatch (No label, equal-height timer & symbol button) */}
       <footer className="rest-timer-bar">
-        <div>
-          <div className="muted" style={{ fontSize: 11, fontWeight: 700 }}>
-            組間計時
-          </div>
-          <div className="timer-readout" data-testid="rest-timer-readout">
-            {restElapsed}
-          </div>
+        <div className="timer-readout" data-testid="rest-timer-readout">
+          {restElapsed}
         </div>
         <button
           className="btn btn-primary timer-icon-btn"
@@ -606,7 +601,7 @@ export function ActiveWorkoutScreen({
           title={isTimerRunning ? '歸零重計' : '開始計數'}
         >
           {isTimerRunning ? (
-            <CornerDownLeft size={20} strokeWidth={2.5} />
+            <RotateCcw size={20} strokeWidth={2.5} />
           ) : (
             <Play size={20} fill="currentColor" strokeWidth={2} />
           )}

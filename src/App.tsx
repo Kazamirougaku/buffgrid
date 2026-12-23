@@ -86,6 +86,15 @@ export function App() {
     return () => window.clearInterval(id);
   }, []);
 
+  // Lock background page scroll while fullscreen workout or settings sheet is open
+  useEffect(() => {
+    const locked = inExecutionScreen || showSettings;
+    document.body.style.overflow = locked ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [inExecutionScreen, showSettings]);
+
   const theme = THEME_MAP[state.settings.theme_id] ?? THEMES[0];
 
   // Apply active racing theme CSS variables & meta theme-color

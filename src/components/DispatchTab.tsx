@@ -219,30 +219,7 @@ export function DispatchTab({
 
   return (
     <>
-      {/* Active Session Banner */}
-      {activeWorkout && (
-        <section className="card card-accent" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ fontWeight: 900, fontSize: 14, color: theme.accent_primary }}>
-            訓練進行中（已完成 {activeWorkout.completed_entries.length} 項動作）
-          </div>
-          <div style={{ display: 'flex', gap: 8 }}>
-            {activeWorkout.active_drafts.length > 0 && (
-              <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={onResumeActiveDraft}>
-                <Play size={14} /> 回到執行畫面
-              </button>
-            )}
-            <button
-              className="btn btn-danger btn-sm"
-              style={{ flex: 1 }}
-              onClick={onFinishWorkoutSession}
-            >
-              <CheckCircle2 size={14} /> 結束並結算
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* Gym Switcher */}
+      {/* Gym Switcher (placed above Active Session Banner) */}
       <section className="card" style={{ padding: '10px 12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <Building2 size={18} color={theme.accent_primary} />
@@ -267,6 +244,29 @@ export function DispatchTab({
           </div>
         </div>
       </section>
+
+      {/* Active Session Banner */}
+      {activeWorkout && (
+        <section className="card card-accent" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ fontWeight: 900, fontSize: 14, color: theme.accent_primary }}>
+            訓練進行中（已完成 {activeWorkout.completed_entries.length} 項動作）
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {activeWorkout.active_drafts.length > 0 && (
+              <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={onResumeActiveDraft}>
+                <Play size={14} /> 回到執行畫面
+              </button>
+            )}
+            <button
+              className="btn btn-danger btn-sm"
+              style={{ flex: 1 }}
+              onClick={onFinishWorkoutSession}
+            >
+              <CheckCircle2 size={14} /> 結束並結算
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Muscle Task Pool: Full-area Left/Right Toggle Tab + "檢視清單" Pop-out Button */}
       <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
